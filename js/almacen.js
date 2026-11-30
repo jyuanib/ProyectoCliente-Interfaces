@@ -1,4 +1,28 @@
 (function () {
+  const sincronizarConDatosIniciales = (coleccion, datosGuardados) => {
+    const iniciales = window.datosIniciales?.[coleccion];
+    if (!Array.isArray(iniciales)) return datosGuardados;
+
+    const idsIniciales = new Set(iniciales.map((item) => item.id)); 
+    const claveControl = `${coleccion}_ids_iniciales`;
+    const idsInicialesPrevios = new Set(JSON.parse(localStorage.getItem(claveControl) || "[]"));
+
+    let actualizados = datosGuardados.filter(
+      (item) => idsIniciales.has(item.id) || !idsInicialesPrevios.has(item.id)
+    );
+
+    const idsActuales = new Set(actualizados.map((item) => item.id));
+    iniciales.forEach((item) => {
+      if (!idsActuales.has(item.id)) {
+        actualizados.push(item);
+      }
+    });
+
+    localStorage.setItem(claveControl, JSON.stringify([...idsIniciales]));
+    localStorage.setItem(coleccion, JSON.stringify(actualizados));
+
+    return actualizados;
+  }
   const leerColeccion = (coleccion) => {
     const datosGuardados = localStorage.getItem(coleccion);
 
@@ -9,10 +33,13 @@
         throw new TypeError(`La colección "${coleccion}" no contiene una lista válida.`);
       }
 
-      return datos;
+      return sincronizarConDatosIniciales(coleccion, datos);
     }
 
     const datosIniciales = window.datosIniciales[coleccion] || [];
+    const idsIniciales = datosIniciales.map((item) => item.id);
+
+    localStorage.setItem(`${coleccion}_ids_iniciales`, JSON.stringify(idsIniciales));
     localStorage.setItem(coleccion, JSON.stringify(datosIniciales));
     return datosIniciales;
   };

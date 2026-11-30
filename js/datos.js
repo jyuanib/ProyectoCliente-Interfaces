@@ -215,8 +215,27 @@ const libros = [
       "la Cognitiva (que nos permitió crear mitos colectivos, dinero y religiones), la Agrícola y la Científica. " +
       "El libro cuestiona las estructuras del mundo moderno y plantea hacia dónde nos dirigimos con los avances en " +
       "biotecnología e inteligencia artificial."
+  },
+  {
+    id: 11,
+    titulo: "Alas de Sangre",
+    autor: "Rebecca Yarros",
+    isbn: "788-8445926123",
+    genero: ["Romance", "Fantasía"],
+    anioPublicacion: 2021,
+    editorial: "Planeta",
+    paginas: 625,
+    estado: "En posesión",
+    idioma: "Español",
+    sinopsis:
+      "Violet Sorrengail creía que se uniría al Cuadrante de los Escribas para vivir una vida tranquila, sin embargo, por órdenes de su madre, " +
+      " debe unirse a los miles de candidatos que, en el Colegio de Guerra de Basgiath, luchan por formar parte de la élite de Navarre: el Cuadrante de los Jinetes de dragón." +
+      "Además, con más jinetes que dragones disponibles, muchos la matarían con tal de mejorar sus probabilidades de éxito; y hay otros, " +
+      "como el despiadado Xaden Riorson, el líder de ala más poderoso del Cuadrante de Jinetes, que la asesinarían simplemente" +
+      "por ser la hija de la comandante general. Para sobrevivir, necesitará aprovechar al máximo todo su ingenio. Mientras  la guerra se torna" +
+      "más letal Violet sospecha que los líderes de Navarre esconden un terrible secreto..."
   }
 ];
 
 window.datosIniciales = { libros };
-
+   
