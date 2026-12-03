@@ -67,8 +67,9 @@
     return true;
   }
 
-  function renderizarUsuarios() {
-    UI.renderizarUsuarios(window.Almacen.obtenerTodos(NOMBRE_COLECCION));
+  async function renderizarUsuarios() {
+    const usuarios = await window.Almacen.obtenerTodos(NOMBRE_COLECCION);
+    UI.renderizarUsuarios(usuarios);
   }
 
   function reiniciarFormulario() {
@@ -78,8 +79,15 @@
     UI.actualizarModoRegistro(false);
   }
 
-  function iniciarEdicion(id) {
-    const usuario = window.Almacen.obtenerPorId(NOMBRE_COLECCION, id);
+  async function iniciarEdicion(id) {
+    let usuario;
+    try {
+      usuario = await window.Almacen.obtenerPorId(NOMBRE_COLECCION, id);
+    } catch (error) {
+      UI.mostrarEstadoRegistro(`No se pudo cargar el usuario. ${error.message}`);
+      return;
+    }
+
     if (!usuario) {
       UI.mostrarEstadoRegistro("No se encontró el usuario que quieres editar.");
       return;
@@ -94,7 +102,7 @@
     campoUsuario.focus();
   }
 
-  function guardarUsuario(evento) {
+  async function guardarUsuario(evento) {
     evento.preventDefault();
     UI.limpiarEstadoRegistro();
 
@@ -111,36 +119,44 @@
       aceptaCondiciones: Boolean(datosFormulario.aceptaCondiciones)
     };
 
-    if (usuarioEnEdicion === undefined) {
-      datosUsuario.id = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
-      window.Almacen.crear(NOMBRE_COLECCION, datosUsuario);
-    } else {
-      const usuarioActualizado = window.Almacen.actualizar(
-        NOMBRE_COLECCION,
-        usuarioEnEdicion,
-        datosUsuario
-      );
-      if (!usuarioActualizado) {
-        UI.mostrarEstadoRegistro("No se encontró el usuario que quieres actualizar.");
-        return;
+    try {
+      if (usuarioEnEdicion === undefined) {
+        await window.Almacen.crear(NOMBRE_COLECCION, datosUsuario);
+      } else {
+        const usuarioActualizado = await window.Almacen.actualizar(
+          NOMBRE_COLECCION,
+          usuarioEnEdicion,
+          datosUsuario
+        );
+        if (!usuarioActualizado) {
+          UI.mostrarEstadoRegistro("No se encontró el usuario que quieres actualizar.");
+          return;
+        }
       }
+    } catch (error) {
+      UI.mostrarEstadoRegistro(`No se pudo guardar el usuario. ${error.message}`);
+      return;
     }
 
     reiniciarFormulario();
-    renderizarUsuarios();
-    UI.mostrarEstadoRegistro(
-      estabaEditando ? "Usuario actualizado correctamente." : "Usuario registrado correctamente."
-    );
+    try {
+      await renderizarUsuarios();
+      UI.mostrarEstadoRegistro(
+        estabaEditando ? "Usuario actualizado correctamente." : "Usuario registrado correctamente."
+      );
+    } catch (error) {
+      UI.mostrarEstadoRegistro(`El usuario se guardó, pero no se pudo actualizar la lista. ${error.message}`);
+    }
   }
 
-  function gestionarAccionUsuario(evento) {
+  async function gestionarAccionUsuario(evento) {
     const boton = evento.target.closest("button[data-accion][data-id]");
     if (!boton) {
       return;
     }
 
     if (boton.dataset.accion === "editar") {
-      iniciarEdicion(boton.dataset.id);
+      await iniciarEdicion(boton.dataset.id);
       return;
     }
 
@@ -149,7 +165,14 @@
         return;
       }
 
-      const eliminado = window.Almacen.borrar(NOMBRE_COLECCION, boton.dataset.id);
+      let eliminado;
+      try {
+        eliminado = await window.Almacen.borrar(NOMBRE_COLECCION, boton.dataset.id);
+      } catch (error) {
+        UI.mostrarEstadoRegistro(`No se pudo borrar el usuario. ${error.message}`);
+        return;
+      }
+
       if (!eliminado) {
         UI.mostrarEstadoRegistro("No se encontró el usuario que quieres borrar.");
         return;
@@ -158,8 +181,12 @@
       if (usuarioEnEdicion === boton.dataset.id) {
         reiniciarFormulario();
       }
-      renderizarUsuarios();
-      UI.mostrarEstadoRegistro("Usuario borrado correctamente.");
+      try {
+        await renderizarUsuarios();
+        UI.mostrarEstadoRegistro("Usuario borrado correctamente.");
+      } catch (error) {
+        UI.mostrarEstadoRegistro(`El usuario se borró, pero no se pudo actualizar la lista. ${error.message}`);
+      }
     }
   }
 
@@ -200,5 +227,7 @@
   UI.establecerFechaMaximaRegistro(fechaLocalActual());
   UI.mostrarEdadMinimaRegistro(EDAD_MINIMA);
   UI.actualizarModoRegistro(false);
-  renderizarUsuarios();
+  renderizarUsuarios().catch((error) => {
+    UI.mostrarEstadoRegistro(`No se pudieron cargar los usuarios. ${error.message}`);
+  });
 })();

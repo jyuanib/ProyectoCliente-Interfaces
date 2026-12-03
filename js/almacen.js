@@ -1,92 +1,75 @@
 (function () {
-  const sincronizarConDatosIniciales = (coleccion, datosGuardados) => {
-    const iniciales = window.datosIniciales?.[coleccion];
-    if (!Array.isArray(iniciales)) return datosGuardados;
+  const API_URL = "http://localhost:3000";
 
-    const idsIniciales = new Set(iniciales.map((item) => item.id)); 
-    const claveControl = `${coleccion}_ids_iniciales`;
-    const idsInicialesPrevios = new Set(JSON.parse(localStorage.getItem(claveControl) || "[]"));
+  async function solicitar(ruta, opciones = {}, permitirNoEncontrado = false) {
+    let respuesta;
 
-    let actualizados = datosGuardados.filter(
-      (item) => idsIniciales.has(item.id) || !idsInicialesPrevios.has(item.id)
-    );
+    try {
+      respuesta = await fetch(`${API_URL}/${ruta}`, {
+        ...opciones,
+        headers: {
+          "Content-Type": "application/json",
+          ...opciones.headers
+        }
+      });
+    } catch (error) {
+      throw new Error(`No se pudo conectar con la API. Comprueba que json-server está iniciado. ${error.message}`);
+    }
 
-    const idsActuales = new Set(actualizados.map((item) => item.id));
-    iniciales.forEach((item) => {
-      if (!idsActuales.has(item.id)) {
-        actualizados.push(item);
-      }
-    });
+    if (permitirNoEncontrado && respuesta.status === 404) {
+      return null;
+    }
 
-    localStorage.setItem(claveControl, JSON.stringify([...idsIniciales]));
-    localStorage.setItem(coleccion, JSON.stringify(actualizados));
+    if (!respuesta.ok) {
+      const detalle = await respuesta.text();
+      throw new Error(`Error de la API (${respuesta.status}): ${detalle || respuesta.statusText}`);
+    }
 
-    return actualizados;
+    if (respuesta.status === 204) {
+      return null;
+    }
+
+    return respuesta.json();
   }
-  const leerColeccion = (coleccion) => {
-    const datosGuardados = localStorage.getItem(coleccion);
 
-    if (datosGuardados !== null) {
-      const datos = JSON.parse(datosGuardados);
+  window.Almacen = Object.freeze({
+    async obtenerTodos(coleccion) {
+      const datos = await solicitar(coleccion);
 
       if (!Array.isArray(datos)) {
         throw new TypeError(`La colección "${coleccion}" no contiene una lista válida.`);
       }
 
-      return sincronizarConDatosIniciales(coleccion, datos);
-    }
-
-    const datosIniciales = window.datosIniciales[coleccion] || [];
-    const idsIniciales = datosIniciales.map((item) => item.id);
-
-    localStorage.setItem(`${coleccion}_ids_iniciales`, JSON.stringify(idsIniciales));
-    localStorage.setItem(coleccion, JSON.stringify(datosIniciales));
-    return datosIniciales;
-  };
-
-  const guardarColeccion = (coleccion, datos) => {
-    localStorage.setItem(coleccion, JSON.stringify(datos));
-  };
-
-  window.Almacen = Object.freeze({
-    obtenerTodos(coleccion) {
-      return leerColeccion(coleccion);
+      return datos;
     },
 
     obtenerPorId(coleccion, id) {
-      return leerColeccion(coleccion).find((dato) => dato.id === id);
+      return solicitar(`${coleccion}/${encodeURIComponent(id)}`, {}, true);
     },
 
-    crear(coleccion, dato) {
-      const datos = leerColeccion(coleccion);
-      datos.push(dato);
-      guardarColeccion(coleccion, datos);
-      return dato;
+    async crear(coleccion, dato) {
+      const datos = { ...dato };
+      delete datos.id;
+      return solicitar(coleccion, {
+        method: "POST",
+        body: JSON.stringify(datos)
+      });
     },
 
     actualizar(coleccion, id, dato) {
-      const datos = leerColeccion(coleccion);
-      const indice = datos.findIndex((elemento) => elemento.id === id);
-
-      if (indice === -1) {
-        return undefined;
-      }
-
-      datos[indice] = { ...datos[indice], ...dato, id: datos[indice].id };
-      guardarColeccion(coleccion, datos);
-      return datos[indice];
+      return solicitar(`${coleccion}/${encodeURIComponent(id)}`, {
+        method: "PATCH",
+        body: JSON.stringify(dato)
+      }, true);
     },
 
-    borrar(coleccion, id) {
-      const datos = leerColeccion(coleccion);
-      const datosRestantes = datos.filter((dato) => dato.id !== id);
-
-      if (datosRestantes.length === datos.length) {
-        return false;
-      }
-
-      guardarColeccion(coleccion, datosRestantes);
-      return true;
+    async borrar(coleccion, id) {
+      const respuesta = await solicitar(
+        `${coleccion}/${encodeURIComponent(id)}`,
+        { method: "DELETE" },
+        true
+      );
+      return respuesta !== null;
     }
   });
 })();

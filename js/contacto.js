@@ -1,5 +1,5 @@
 (function () {
-  const NOMBRE_COLECCION = "mensajesContacto";
+  const NOMBRE_COLECCION = "mensajes";
   const CLAVE_CONTACTO_RECORDADO = "contactoRecordado";
   const UI = window.UI;
   const { elementos } = UI;
@@ -50,8 +50,9 @@
     }
   }
 
-  function mostrarMensajes() {
-    UI.renderizarMensajes(window.Almacen.obtenerTodos(NOMBRE_COLECCION));
+  async function mostrarMensajes() {
+    const mensajes = await window.Almacen.obtenerTodos(NOMBRE_COLECCION);
+    UI.renderizarMensajes(mensajes);
   }
 
   function guardarContactoRecordado(nombre, email) {
@@ -89,7 +90,7 @@
     UI.rellenarContactoRecordado(datos.nombre, datos.email);
   }
 
-  elementos.formularioContacto.addEventListener("submit", (evento) => {
+  elementos.formularioContacto.addEventListener("submit", async (evento) => {
     evento.preventDefault();
     UI.limpiarEstadoEnvio();
 
@@ -99,7 +100,6 @@
 
     const datosFormulario = UI.leerFormularioContacto();
     const mensaje = {
-      id: `${Date.now()}-${Math.random().toString(36).slice(2)}`,
       nombre: datosFormulario.nombre.trim(),
       email: datosFormulario.email.trim(),
       telefono: datosFormulario.telefono.trim(),
@@ -109,7 +109,13 @@
       fecha: new Date().toISOString()
     };
 
-    window.Almacen.crear(NOMBRE_COLECCION, mensaje);
+    try {
+      await window.Almacen.crear(NOMBRE_COLECCION, mensaje);
+    } catch (error) {
+      UI.mostrarEstadoEnvio(`No se pudo enviar el mensaje. ${error.message}`);
+      return;
+    }
+
     guardarContactoRecordado(mensaje.nombre, mensaje.email);
     UI.limpiarFormularioContacto();
     camposTocados.clear();
@@ -117,8 +123,12 @@
     UI.actualizarContadorMensaje();
     actualizarRequisitoTelefono();
     campos.forEach((campo) => UI.mostrarError(campo, null));
-    mostrarMensajes();
-    UI.mostrarEstadoEnvio("Tu mensaje se ha enviado correctamente.");
+    try {
+      await mostrarMensajes();
+      UI.mostrarEstadoEnvio("Tu mensaje se ha enviado correctamente.");
+    } catch (error) {
+      UI.mostrarEstadoEnvio(`El mensaje se envió, pero no se pudo actualizar la lista. ${error.message}`);
+    }
   });
 
   campos.forEach((campo) => {
@@ -142,18 +152,29 @@
     }
   });
 
-  elementos.listaMensajes.addEventListener("click", (evento) => {
+  elementos.listaMensajes.addEventListener("click", async (evento) => {
     const boton = evento.target.closest("button[data-id]");
     if (!boton) {
       return;
     }
 
-    window.Almacen.borrar(NOMBRE_COLECCION, boton.dataset.id);
-    mostrarMensajes();
+    try {
+      const eliminado = await window.Almacen.borrar(NOMBRE_COLECCION, boton.dataset.id);
+      if (!eliminado) {
+        UI.mostrarEstadoEnvio("No se encontró el mensaje que quieres borrar.");
+        return;
+      }
+
+      await mostrarMensajes();
+    } catch (error) {
+      UI.mostrarEstadoEnvio(`No se pudo borrar el mensaje. ${error.message}`);
+    }
   });
 
   rellenarContactoRecordado();
   UI.actualizarContadorMensaje();
   actualizarRequisitoTelefono();
-  mostrarMensajes();
+  mostrarMensajes().catch((error) => {
+    UI.mostrarEstadoEnvio(`No se pudieron cargar los mensajes. ${error.message}`);
+  });
 })();

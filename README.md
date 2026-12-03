@@ -1,3 +1,9 @@
+# Puesta en marcha
+
+1. Instala las dependencias con `npm install`.
+2. Inicia la API falsa en una terminal con `npm run api` (json-server estará disponible en `http://localhost:3000`).
+3. En otra terminal, inicia la web con Live Server y abre `index.html`.
+
 # Backlog
 
 | Prioridad | Historia / Funcionalidad | Descripción breve y criterio de prueba | 

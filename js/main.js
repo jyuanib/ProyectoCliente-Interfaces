@@ -25,24 +25,40 @@ function mostrarLibros(librosFiltrados, mensaje) {
 
 const { banner: estanteria, botonesCategoria } = window.UI.elementos;
 
+async function mostrarLibrosDesdeApi(estado) {
+  const estadoLibros = window.UI.elementos.estadoLibros;
+  estadoLibros.textContent = "";
+
+  try {
+    const libros = await window.Almacen.obtenerTodos("libros");
+    const librosFiltrados = estado
+      ? libros.filter((libro) => libro.estado === estado)
+      : libros;
+    mostrarLibros(
+      librosFiltrados,
+      estado ? `Libros con estado "${estado}":` : "Todos los libros:"
+    );
+  } catch (error) {
+    estadoLibros.textContent = `No se pudieron cargar los libros. ${error.message}`;
+  }
+}
+
 estanteria.addEventListener("click", () => {
-  mostrarLibros(window.Almacen.obtenerTodos("libros"), "Todos los libros:");
+  mostrarLibrosDesdeApi();
 });
 
 estanteria.addEventListener("keydown", (evento) => {
   if (evento.key === "Enter" || evento.key === " ") {
     evento.preventDefault();
-    mostrarLibros(window.Almacen.obtenerTodos("libros"), "Todos los libros:");
+    mostrarLibrosDesdeApi();
   }
 });
 
 botonesCategoria.forEach((boton) => {
-  boton.addEventListener("click", (evento) => {
+  boton.addEventListener("click", async (evento) => {
     evento.preventDefault();
 
     const estado = estadosPorCategoria[boton.getAttribute("href")];
-    const librosFiltrados = window.Almacen.obtenerTodos("libros").filter((libro) => libro.estado === estado);
-
-    mostrarLibros(librosFiltrados, `Libros con estado "${estado}":`);
+    await mostrarLibrosDesdeApi(estado);
   });
 });

@@ -1,6 +1,7 @@
 (() => {
   const elementos = Object.freeze({
     banner: document.querySelector(".banner"),
+    estadoLibros: document.querySelector("#estado-libros"),
     botonesCategoria: document.querySelectorAll(".btn-categoria"),
     botonMenu: document.querySelector("#boton-menu"),
     menuPrincipal: document.querySelector("#menu-principal"),
