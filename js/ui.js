@@ -2,6 +2,7 @@
   const elementos = Object.freeze({
     banner: document.querySelector(".banner"),
     estadoLibros: document.querySelector("#estado-libros"),
+    listaLibros: document.querySelector("#lista-libros"),
     botonesCategoria: document.querySelectorAll(".btn-categoria"),
     botonMenu: document.querySelector("#boton-menu"),
     menuPrincipal: document.querySelector("#menu-principal"),
@@ -143,6 +144,26 @@
       tarjeta.append(botonBorrar);
       elementos.listaUsuarios.append(tarjeta);
     });
+  }
+  function crearTarjetaLibro(libro){
+    const tarjeta = document.createElement("article");
+    tarjeta.className = "tarjeta-libro";
+    tarjeta.append(crearElemento("h3", libro.titulo));
+    tarjeta.append(crearElemento("p", `Autor: ${libro.autor}`));
+    tarjeta.append(crearElemento("p", `Estado: ${libro.estado}`));
+    return tarjeta;
+  }
+  function renderizarLibros(libros, contenedor){
+  contenedor.textContent = "";
+
+  if (libros.length === 0){
+    contenedor.append(crearElemento("p", "No hay libros en esta categoría."));
+    return;
+  }
+
+  libros.forEach((libro) => {
+    contenedor.append(crearTarjetaLibro(libro));
+  });
   }
 
   elementos.botonMenu.addEventListener("click", () => {
@@ -318,6 +339,7 @@
     },
 
     renderizarMensajes,
-    renderizarUsuarios
+    renderizarUsuarios,
+    renderizarLibros
   });
 })();

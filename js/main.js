@@ -38,6 +38,7 @@ async function mostrarLibrosDesdeApi(estado) {
       librosFiltrados,
       estado ? `Libros con estado "${estado}":` : "Todos los libros:"
     );
+    window.UI.renderizarLibros(librosFiltrados, window.UI.elementos.listaLibros);
   } catch (error) {
     estadoLibros.textContent = `No se pudieron cargar los libros. ${error.message}`;
   }
