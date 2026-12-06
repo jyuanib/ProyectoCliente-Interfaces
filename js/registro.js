@@ -68,8 +68,11 @@
   }
 
   async function renderizarUsuarios() {
+    UI.mostrarEstadoRegistro("Cargando usuarios...");
+    elementos.listaUsuarios.textContent = "";
     const usuarios = await window.Almacen.obtenerTodos(NOMBRE_COLECCION);
     UI.renderizarUsuarios(usuarios);
+    UI.limpiarEstadoRegistro();
   }
 
   function reiniciarFormulario() {
@@ -81,6 +84,7 @@
 
   async function iniciarEdicion(id) {
     let usuario;
+    UI.mostrarEstadoRegistro("Cargando usuario...");
     try {
       usuario = await window.Almacen.obtenerPorId(NOMBRE_COLECCION, id);
     } catch (error) {
@@ -110,6 +114,7 @@
       return;
     }
 
+    UI.mostrarEstadoRegistro("Guardando usuario...");
     const datosFormulario = UI.leerFormularioRegistro();
     const estabaEditando = usuarioEnEdicion !== undefined;
     const datosUsuario = {
@@ -145,6 +150,7 @@
         estabaEditando ? "Usuario actualizado correctamente." : "Usuario registrado correctamente."
       );
     } catch (error) {
+      UI.renderizarUsuarios([]);
       UI.mostrarEstadoRegistro(`El usuario se guardó, pero no se pudo actualizar la lista. ${error.message}`);
     }
   }
@@ -165,6 +171,7 @@
         return;
       }
 
+      UI.mostrarEstadoRegistro("Borrando usuario...");
       let eliminado;
       try {
         eliminado = await window.Almacen.borrar(NOMBRE_COLECCION, boton.dataset.id);
@@ -185,6 +192,7 @@
         await renderizarUsuarios();
         UI.mostrarEstadoRegistro("Usuario borrado correctamente.");
       } catch (error) {
+        UI.renderizarUsuarios([]);
         UI.mostrarEstadoRegistro(`El usuario se borró, pero no se pudo actualizar la lista. ${error.message}`);
       }
     }
@@ -193,6 +201,15 @@
   function fechaLocalActual() {
     const hoy = new Date();
     return `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, "0")}-${String(hoy.getDate()).padStart(2, "0")}`;
+  }
+
+  async function cargarUsuariosIniciales() {
+    try {
+      await renderizarUsuarios();
+    } catch (error) {
+      UI.renderizarUsuarios([]);
+      UI.mostrarEstadoRegistro(`No se pudieron cargar los usuarios. ${error.message}`);
+    }
   }
 
   campos.forEach((campo) => {
@@ -227,7 +244,5 @@
   UI.establecerFechaMaximaRegistro(fechaLocalActual());
   UI.mostrarEdadMinimaRegistro(EDAD_MINIMA);
   UI.actualizarModoRegistro(false);
-  renderizarUsuarios().catch((error) => {
-    UI.mostrarEstadoRegistro(`No se pudieron cargar los usuarios. ${error.message}`);
-  });
+  cargarUsuariosIniciales();
 })();

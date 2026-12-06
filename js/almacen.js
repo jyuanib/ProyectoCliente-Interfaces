@@ -1,41 +1,17 @@
 (function () {
   const API_URL = "http://localhost:3000";
 
-  async function solicitar(ruta, opciones = {}, permitirNoEncontrado = false) {
-    let respuesta;
-
-    try {
-      respuesta = await fetch(`${API_URL}/${ruta}`, {
-        ...opciones,
-        headers: {
-          "Content-Type": "application/json",
-          ...opciones.headers
-        }
-      });
-    } catch (error) {
-      throw new Error(`No se pudo conectar con la API. Comprueba que json-server está iniciado. ${error.message}`);
-    }
-
-    if (permitirNoEncontrado && respuesta.status === 404) {
-      return null;
-    }
-
-    if (!respuesta.ok) {
-      const detalle = await respuesta.text();
-      throw new Error(`Error de la API (${respuesta.status}): ${detalle || respuesta.statusText}`);
-    }
-
-    if (respuesta.status === 204) {
-      return null;
-    }
-
-    return respuesta.json();
-  }
-
   window.Almacen = Object.freeze({
     async obtenerTodos(coleccion) {
-      const datos = await solicitar(coleccion);
+      const respuesta = await fetch(`${API_URL}/${encodeURIComponent(coleccion)}`, {
+        method: "GET"
+      });
 
+      if (!respuesta.ok) {
+        throw new Error(`Error ${respuesta.status} al cargar ${coleccion}.`);
+      }
+
+      const datos = await respuesta.json();
       if (!Array.isArray(datos)) {
         throw new TypeError(`La colección "${coleccion}" no contiene una lista válida.`);
       }
@@ -43,33 +19,69 @@
       return datos;
     },
 
-    obtenerPorId(coleccion, id) {
-      return solicitar(`${coleccion}/${encodeURIComponent(id)}`, {}, true);
+    async obtenerPorId(coleccion, id) {
+      const respuesta = await fetch(
+        `${API_URL}/${encodeURIComponent(coleccion)}/${encodeURIComponent(id)}`,
+        { method: "GET" }
+      );
+
+      if (!respuesta.ok) {
+        throw new Error(`Error ${respuesta.status} al cargar el registro de ${coleccion}.`);
+      }
+
+      return respuesta.json();
     },
 
     async crear(coleccion, dato) {
       const datos = { ...dato };
       delete datos.id;
-      return solicitar(coleccion, {
+
+      const respuesta = await fetch(`${API_URL}/${encodeURIComponent(coleccion)}`, {
         method: "POST",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify(datos)
       });
+
+      if (!respuesta.ok) {
+        throw new Error(`Error ${respuesta.status} al crear un registro en ${coleccion}.`);
+      }
+
+      return respuesta.json();
     },
 
-    actualizar(coleccion, id, dato) {
-      return solicitar(`${coleccion}/${encodeURIComponent(id)}`, {
-        method: "PATCH",
-        body: JSON.stringify(dato)
-      }, true);
+    async actualizar(coleccion, id, dato) {
+      const registro = { ...dato, id };
+      const respuesta = await fetch(
+        `${API_URL}/${encodeURIComponent(coleccion)}/${encodeURIComponent(id)}`,
+        {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(registro)
+        }
+      );
+
+      if (!respuesta.ok) {
+        throw new Error(`Error ${respuesta.status} al actualizar un registro de ${coleccion}.`);
+      }
+
+      return respuesta.json();
     },
 
     async borrar(coleccion, id) {
-      const respuesta = await solicitar(
-        `${coleccion}/${encodeURIComponent(id)}`,
-        { method: "DELETE" },
-        true
+      const respuesta = await fetch(
+        `${API_URL}/${encodeURIComponent(coleccion)}/${encodeURIComponent(id)}`,
+        { method: "DELETE" }
       );
-      return respuesta !== null;
+
+      if (!respuesta.ok) {
+        throw new Error(`Error ${respuesta.status} al borrar un registro de ${coleccion}.`);
+      }
+
+      if (respuesta.status !== 204) {
+        await respuesta.json();
+      }
+
+      return true;
     }
   });
 })();

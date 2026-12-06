@@ -1,0 +1,1 @@
+Selecciona una categoría para filtrar los libros. Usa el enlace de perfil para registrar, editar o borrar usuarios, y el menú para contactar con la biblioteca.

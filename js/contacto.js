@@ -51,8 +51,11 @@
   }
 
   async function mostrarMensajes() {
+    UI.mostrarEstadoEnvio("Cargando mensajes...");
+    elementos.listaMensajes.textContent = "";
     const mensajes = await window.Almacen.obtenerTodos(NOMBRE_COLECCION);
     UI.renderizarMensajes(mensajes);
+    UI.limpiarEstadoEnvio();
   }
 
   function guardarContactoRecordado(nombre, email) {
@@ -90,6 +93,15 @@
     UI.rellenarContactoRecordado(datos.nombre, datos.email);
   }
 
+  async function cargarMensajesIniciales() {
+    try {
+      await mostrarMensajes();
+    } catch (error) {
+      UI.renderizarMensajes([]);
+      UI.mostrarEstadoEnvio(`No se pudieron cargar los mensajes. ${error.message}`);
+    }
+  }
+
   elementos.formularioContacto.addEventListener("submit", async (evento) => {
     evento.preventDefault();
     UI.limpiarEstadoEnvio();
@@ -98,6 +110,7 @@
       return;
     }
 
+    UI.mostrarEstadoEnvio("Guardando mensaje...");
     const datosFormulario = UI.leerFormularioContacto();
     const mensaje = {
       nombre: datosFormulario.nombre.trim(),
@@ -127,6 +140,7 @@
       await mostrarMensajes();
       UI.mostrarEstadoEnvio("Tu mensaje se ha enviado correctamente.");
     } catch (error) {
+      UI.renderizarMensajes([]);
       UI.mostrarEstadoEnvio(`El mensaje se envió, pero no se pudo actualizar la lista. ${error.message}`);
     }
   });
@@ -158,23 +172,31 @@
       return;
     }
 
+    UI.mostrarEstadoEnvio("Borrando mensaje...");
+    let eliminado;
     try {
-      const eliminado = await window.Almacen.borrar(NOMBRE_COLECCION, boton.dataset.id);
-      if (!eliminado) {
-        UI.mostrarEstadoEnvio("No se encontró el mensaje que quieres borrar.");
-        return;
-      }
-
-      await mostrarMensajes();
+      eliminado = await window.Almacen.borrar(NOMBRE_COLECCION, boton.dataset.id);
     } catch (error) {
       UI.mostrarEstadoEnvio(`No se pudo borrar el mensaje. ${error.message}`);
+      return;
+    }
+
+    if (!eliminado) {
+      UI.mostrarEstadoEnvio("No se encontró el mensaje que quieres borrar.");
+      return;
+    }
+
+    try {
+      await mostrarMensajes();
+      UI.mostrarEstadoEnvio("Mensaje borrado correctamente.");
+    } catch (error) {
+      UI.renderizarMensajes([]);
+      UI.mostrarEstadoEnvio(`El mensaje se borró, pero no se pudo actualizar la lista. ${error.message}`);
     }
   });
 
   rellenarContactoRecordado();
   UI.actualizarContadorMensaje();
   actualizarRequisitoTelefono();
-  mostrarMensajes().catch((error) => {
-    UI.mostrarEstadoEnvio(`No se pudieron cargar los mensajes. ${error.message}`);
-  });
+  cargarMensajesIniciales();
 })();
