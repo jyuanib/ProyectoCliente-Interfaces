@@ -39,6 +39,10 @@
                     <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
                 </svg>
             </button>
+            <span id="nombre-usuario-sesion" aria-live="polite">Sin sesión iniciada</span>
+            <button id="boton-cerrar-sesion" class="boton-contacto" type="button" hidden>
+                Cerrar sesión
+            </button>
         </nav>
     </header>
 
@@ -50,8 +54,39 @@
 
     <main>
         <img src="estanteria.jpg" alt="Estantería con el total de libros" class="banner" role="button"
-            tabindex="0" aria-label="Mostrar todos los libros en la consola">
+            tabindex="0" aria-label="Mostrar todos los libros">
         <p id="estado-libros" role="status" aria-live="polite"></p>
+        <section class="controles-libros" aria-label="Búsqueda, filtro y ordenación de libros">
+            <div class="campo-libros">
+                <label for="busqueda-libros">Buscar libros</label>
+                <input id="busqueda-libros" type="search" autocomplete="off"
+                    placeholder="Título, autor u otro dato">
+            </div>
+            <div class="campo-libros">
+                <label for="filtro-estado-libros">Filtrar por estado</label>
+                <select id="filtro-estado-libros">
+                    <option value="">Todos los estados</option>
+                    <option value="En prestamo">En préstamo</option>
+                    <option value="Deseado">Deseados</option>
+                    <option value="En posesión">En posesión</option>
+                    <option value="Prestado">Prestados</option>
+                </select>
+            </div>
+            <div class="campo-libros">
+                <label for="orden-libros">Ordenar por</label>
+                <select id="orden-libros">
+                    <option value="titulo">Título</option>
+                    <option value="anioPublicacion">Año de publicación</option>
+                </select>
+            </div>
+            <div class="campo-libros">
+                <label for="direccion-orden-libros">Dirección</label>
+                <select id="direccion-orden-libros">
+                    <option value="asc">Ascendente</option>
+                    <option value="desc">Descendente</option>
+                </select>
+            </div>
+        </section>
         <section aria-labelledby="titulo-ayuda">
             <h2 id="titulo-ayuda">Ayuda</h2>
             <p id="texto-ayuda" role="status" aria-live="polite">Cargando ayuda...</p>
@@ -79,7 +114,6 @@
             </article>
         </section>
             <div id="lista-libros"></div>
-        <section id="panel-contacto" class="contacto" aria-labelledby="titulo-contacto" hidden>
         <section id="panel-contacto" class="contacto" aria-labelledby="titulo-contacto" hidden>
             <h1 id="titulo-contacto">Contacta con nosotros</h1>
             <form id="formulario-contacto" novalidate>
@@ -144,6 +178,25 @@
 
         <section id="panel-usuarios" class="contacto usuarios" aria-labelledby="titulo-usuarios" hidden>
             <h1 id="titulo-usuarios">Usuarios</h1>
+            <section aria-labelledby="titulo-acceso">
+                <h2 id="titulo-acceso">Iniciar sesión</h2>
+                <form id="formulario-acceso" novalidate>
+                    <div class="campo-contacto">
+                        <label for="acceso-usuario">Nombre de usuario</label>
+                        <input id="acceso-usuario" name="usuarioAcceso" type="text" autocomplete="username" required
+                            aria-describedby="error-acceso-usuario">
+                        <small class="mensaje-error" id="error-acceso-usuario"></small>
+                    </div>
+                    <div class="campo-contacto">
+                        <label for="acceso-email">Correo electrónico</label>
+                        <input id="acceso-email" name="emailAcceso" type="email" autocomplete="email" required
+                            aria-describedby="error-acceso-email">
+                        <small class="mensaje-error" id="error-acceso-email"></small>
+                    </div>
+                    <button class="boton-contacto" type="submit">Entrar</button>
+                    <p id="estado-acceso" role="status" aria-live="polite"></p>
+                </form>
+            </section>
             <form id="formulario-registro" novalidate>
                 <h2 id="titulo-formulario-registro">Crear usuario</h2>
                 <div class="campo-contacto">
@@ -158,22 +211,6 @@
                     <input id="registro-email" name="email" type="email" autocomplete="email" required
                         aria-describedby="error-registro-email">
                     <small class="mensaje-error" id="error-registro-email"></small>
-                </div>
-
-                <div class="campo-contacto">
-                    <label for="registro-contrasena">Contraseña</label>
-                    <input id="registro-contrasena" name="contrasena" type="password"
-                        autocomplete="new-password" minlength="8" required
-                        aria-describedby="ayuda-contrasena error-registro-contrasena">
-                    <small id="ayuda-contrasena">Al menos 8 caracteres, una mayúscula y un número.</small>
-                    <small class="mensaje-error" id="error-registro-contrasena"></small>
-                </div>
-
-                <div class="campo-contacto">
-                    <label for="registro-repetir-contrasena">Repetir contraseña</label>
-                    <input id="registro-repetir-contrasena" name="repetirContrasena" type="password"
-                        autocomplete="new-password" required aria-describedby="error-registro-repetir-contrasena">
-                    <small class="mensaje-error" id="error-registro-repetir-contrasena"></small>
                 </div>
 
                 <div class="campo-contacto">
@@ -193,7 +230,7 @@
                     <small class="mensaje-error" id="error-registro-acepta-condiciones"></small>
                 </div>
 
-                <p>La contraseña no se guarda en este navegador. Para editar un usuario tendrás que volver a introducirla.</p>
+                <p>El acceso es simulado, no almacena contraseñas y json-server no protege peticiones directas.</p>
                 <button id="boton-guardar-usuario" class="boton-contacto" type="submit">Crear usuario</button>
                 <button id="boton-cancelar-edicion" class="boton-contacto" type="button" hidden>Cancelar edición</button>
                 <p id="estado-registro" role="status" aria-live="polite"></p>
@@ -209,6 +246,7 @@
     <script src="js/almacen.js"></script>
     <script src="js/validacion.js"></script>
     <script src="js/ui.js"></script>
+    <script src="js/sesion.js"></script>
     <script src="js/contacto.js"></script>
     <script src="js/registro.js"></script>
     <script src="js/main.js"></script>

@@ -23,26 +23,49 @@ function mostrarLibros(librosFiltrados, mensaje) {
   });
 }
 
-const { banner: estanteria, botonesCategoria } = window.UI.elementos;
+const {
+  banner: estanteria,
+  botonesCategoria,
+  busquedaLibros,
+  filtroEstadoLibros,
+  ordenLibros,
+  direccionOrdenLibros
+} = window.UI.elementos;
 
-async function mostrarLibrosDesdeApi(estado) {
+let solicitudLibros = 0;
+
+async function mostrarLibrosDesdeApi() {
+  const solicitudActual = ++solicitudLibros;
   const estadoLibros = window.UI.elementos.estadoLibros;
   const listaLibros = window.UI.elementos.listaLibros;
   estadoLibros.textContent = "Cargando libros...";
   window.UI.renderizarLibros([], listaLibros);
 
+  const parametros = new URLSearchParams();
+  const texto = busquedaLibros.value.trim();
+  if (texto) {
+    parametros.set("q", texto);
+  }
+  if (filtroEstadoLibros.value) {
+    parametros.set("estado", filtroEstadoLibros.value);
+  }
+  parametros.set("_sort", ordenLibros.value);
+  parametros.set("_order", direccionOrdenLibros.value);
+
   try {
-    const libros = await window.Almacen.obtenerTodos("libros");
-    const librosFiltrados = estado
-      ? libros.filter((libro) => libro.estado === estado)
-      : libros;
-    mostrarLibros(
-      librosFiltrados,
-      estado ? `Libros con estado "${estado}":` : "Todos los libros:"
-    );
-    window.UI.renderizarLibros(librosFiltrados, listaLibros);
+    const libros = await window.Almacen.obtenerTodos("libros", parametros);
+    if (solicitudActual !== solicitudLibros) {
+      return;
+    }
+
+    mostrarLibros(libros, "Libros filtrados y ordenados:");
+    window.UI.renderizarLibros(libros, listaLibros);
     estadoLibros.textContent = "";
   } catch (error) {
+    if (solicitudActual !== solicitudLibros) {
+      return;
+    }
+
     window.UI.renderizarLibros([], listaLibros);
     estadoLibros.textContent = `No se pudieron cargar los libros. ${error.message}`;
   }
@@ -79,9 +102,15 @@ botonesCategoria.forEach((boton) => {
   boton.addEventListener("click", async (evento) => {
     evento.preventDefault();
 
-    const estado = estadosPorCategoria[boton.getAttribute("href")];
-    await mostrarLibrosDesdeApi(estado);
+    filtroEstadoLibros.value = estadosPorCategoria[boton.getAttribute("href")];
+    await mostrarLibrosDesdeApi();
   });
 });
 
+busquedaLibros.addEventListener("input", mostrarLibrosDesdeApi);
+filtroEstadoLibros.addEventListener("change", mostrarLibrosDesdeApi);
+ordenLibros.addEventListener("change", mostrarLibrosDesdeApi);
+direccionOrdenLibros.addEventListener("change", mostrarLibrosDesdeApi);
+
+mostrarLibrosDesdeApi();
 cargarAyuda();

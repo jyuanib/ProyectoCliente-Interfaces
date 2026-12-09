@@ -67,6 +67,29 @@ main {
     width: 100%;
 }
 
+.controles-libros {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+    width: 100%;
+}
+
+.campo-libros {
+    display: grid;
+    gap: 0.4rem;
+}
+
+.campo-libros input,
+.campo-libros select {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #735C48;
+    border-radius: 8px;
+    background-color: #FFFFFF;
+    color: #241B16;
+    font: inherit;
+}
+
 .tarjeta {
     display: flex;
     flex-direction: column;
@@ -150,6 +173,11 @@ main {
 }
 
 #formulario-contacto {
+    display: grid;
+    gap: 1rem;
+}
+
+#formulario-acceso {
     display: grid;
     gap: 1rem;
 }

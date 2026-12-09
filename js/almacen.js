@@ -2,8 +2,10 @@
   const API_URL = "http://localhost:3000";
 
   window.Almacen = Object.freeze({
-    async obtenerTodos(coleccion) {
-      const respuesta = await fetch(`${API_URL}/${encodeURIComponent(coleccion)}`, {
+    async obtenerTodos(coleccion, parametros = {}) {
+      const consulta = new URLSearchParams(parametros).toString();
+      const url = `${API_URL}/${encodeURIComponent(coleccion)}${consulta ? `?${consulta}` : ""}`;
+      const respuesta = await fetch(url, {
         method: "GET"
       });
 

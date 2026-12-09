@@ -9,7 +9,9 @@
     contrasena: "La contraseña es obligatoria.",
     repetirContrasena: "Repite la contraseña.",
     fechaNacimiento: "La fecha de nacimiento es obligatoria.",
-    aceptaCondiciones: "Debes aceptar las condiciones."
+    aceptaCondiciones: "Debes aceptar las condiciones.",
+    usuarioAcceso: "El nombre de usuario es obligatorio.",
+    emailAcceso: "El correo electrónico es obligatorio."
   };
 
   const validarEmail = (valor) => {

@@ -6,19 +6,10 @@
   const {
     campoUsuario,
     campoEmailRegistro,
-    campoContrasenaRegistro,
-    campoRepetirContrasena,
     campoFechaNacimiento,
     campoAceptaCondiciones
   } = elementos;
-  const campos = [
-    campoUsuario,
-    campoEmailRegistro,
-    campoContrasenaRegistro,
-    campoRepetirContrasena,
-    campoFechaNacimiento,
-    campoAceptaCondiciones
-  ];
+  const campos = [campoUsuario, campoEmailRegistro, campoFechaNacimiento, campoAceptaCondiciones];
   const camposTocados = new Set();
   let usuarioEnEdicion;
 
@@ -30,17 +21,6 @@
 
     if (campo === campoFechaNacimiento && campo.value) {
       return window.Validacion.validarEdadMinima(campo.value, EDAD_MINIMA);
-    }
-
-    if (campo === campoContrasenaRegistro) {
-      return window.Validacion.validarContrasena(campo.value);
-    }
-
-    if (
-      campo === campoRepetirContrasena &&
-      campo.value !== campoContrasenaRegistro.value
-    ) {
-      return "Las contraseñas no coinciden.";
     }
 
     return null;
@@ -83,6 +63,11 @@
   }
 
   async function iniciarEdicion(id) {
+    if (!window.Sesion.estaIniciada()) {
+      UI.mostrarEstadoRegistro("Inicia sesión para editar usuarios.");
+      return;
+    }
+
     let usuario;
     UI.mostrarEstadoRegistro("Cargando usuario...");
     try {
@@ -109,6 +94,11 @@
   async function guardarUsuario(evento) {
     evento.preventDefault();
     UI.limpiarEstadoRegistro();
+
+    if (usuarioEnEdicion !== undefined && !window.Sesion.estaIniciada()) {
+      UI.mostrarEstadoRegistro("Inicia sesión para editar usuarios.");
+      return;
+    }
 
     if (!validarFormulario()) {
       return;
@@ -167,6 +157,11 @@
     }
 
     if (boton.dataset.accion === "borrar") {
+      if (!window.Sesion.estaIniciada()) {
+        UI.mostrarEstadoRegistro("Inicia sesión para borrar usuarios.");
+        return;
+      }
+
       if (!window.confirm("¿Seguro que quieres borrar este usuario?")) {
         return;
       }
@@ -221,10 +216,6 @@
       if (camposTocados.has(campo)) {
         validarYMostrarCampo(campo);
       }
-
-      if (campo === campoContrasenaRegistro && camposTocados.has(campoRepetirContrasena)) {
-        validarYMostrarCampo(campoRepetirContrasena);
-      }
     });
     campo.addEventListener("change", () => {
       if (camposTocados.has(campo)) {
@@ -240,6 +231,18 @@
     UI.mostrarEstadoRegistro("Edición cancelada.");
   });
   elementos.listaUsuarios.addEventListener("click", gestionarAccionUsuario);
+  window.addEventListener("sesion:cambio", async (evento) => {
+    if (!evento.detail && usuarioEnEdicion !== undefined) {
+      reiniciarFormulario();
+    }
+
+    try {
+      await renderizarUsuarios();
+    } catch (error) {
+      UI.renderizarUsuarios([]);
+      UI.mostrarEstadoRegistro(`No se pudo actualizar la lista de usuarios. ${error.message}`);
+    }
+  });
 
   UI.establecerFechaMaximaRegistro(fechaLocalActual());
   UI.mostrarEdadMinimaRegistro(EDAD_MINIMA);

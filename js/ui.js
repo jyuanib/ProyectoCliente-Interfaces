@@ -3,6 +3,10 @@
     banner: document.querySelector(".banner"),
     estadoLibros: document.querySelector("#estado-libros"),
     listaLibros: document.querySelector("#lista-libros"),
+    busquedaLibros: document.querySelector("#busqueda-libros"),
+    filtroEstadoLibros: document.querySelector("#filtro-estado-libros"),
+    ordenLibros: document.querySelector("#orden-libros"),
+    direccionOrdenLibros: document.querySelector("#direccion-orden-libros"),
     botonesCategoria: document.querySelectorAll(".btn-categoria"),
     botonMenu: document.querySelector("#boton-menu"),
     menuPrincipal: document.querySelector("#menu-principal"),
@@ -10,6 +14,12 @@
     enlaceContacto: document.querySelector("#enlace-contacto"),
     panelContacto: document.querySelector("#panel-contacto"),
     panelUsuarios: document.querySelector("#panel-usuarios"),
+    nombreUsuarioSesion: document.querySelector("#nombre-usuario-sesion"),
+    botonCerrarSesion: document.querySelector("#boton-cerrar-sesion"),
+    formularioAcceso: document.querySelector("#formulario-acceso"),
+    campoUsuarioAcceso: document.querySelector("#acceso-usuario"),
+    campoEmailAcceso: document.querySelector("#acceso-email"),
+    estadoAcceso: document.querySelector("#estado-acceso"),
     formularioContacto: document.querySelector("#formulario-contacto"),
     campoNombre: document.querySelector("#contacto-nombre"),
     campoEmail: document.querySelector("#contacto-email"),
@@ -24,8 +34,6 @@
     formularioRegistro: document.querySelector("#formulario-registro"),
     campoUsuario: document.querySelector("#registro-usuario"),
     campoEmailRegistro: document.querySelector("#registro-email"),
-    campoContrasenaRegistro: document.querySelector("#registro-contrasena"),
-    campoRepetirContrasena: document.querySelector("#registro-repetir-contrasena"),
     campoFechaNacimiento: document.querySelector("#registro-fecha-nacimiento"),
     ayudaFechaNacimiento: document.querySelector("#ayuda-fecha-nacimiento"),
     campoAceptaCondiciones: document.querySelector("#registro-acepta-condiciones"),
@@ -44,10 +52,12 @@
     erroresRegistro: Object.freeze({
       usuario: document.querySelector("#error-registro-usuario"),
       email: document.querySelector("#error-registro-email"),
-      contrasena: document.querySelector("#error-registro-contrasena"),
-      repetirContrasena: document.querySelector("#error-registro-repetir-contrasena"),
       fechaNacimiento: document.querySelector("#error-registro-fecha-nacimiento"),
       aceptaCondiciones: document.querySelector("#error-registro-acepta-condiciones")
+    }),
+    erroresAcceso: Object.freeze({
+      usuarioAcceso: document.querySelector("#error-acceso-usuario"),
+      emailAcceso: document.querySelector("#error-acceso-email")
     })
   });
 
@@ -61,7 +71,11 @@
     cerrarMenu();
     elementos.panelContacto.hidden = true;
     elementos.panelUsuarios.hidden = false;
-    elementos.campoUsuario.focus();
+    if (window.Sesion && window.Sesion.estaIniciada()) {
+      elementos.campoUsuario.focus();
+    } else {
+      elementos.campoUsuarioAcceso.focus();
+    }
   }
 
   function mostrarError(campo, mensaje) {
@@ -96,12 +110,14 @@
 
       tarjeta.append(crearElemento("p", mensaje.texto));
 
-      const botonBorrar = document.createElement("button");
-      botonBorrar.type = "button";
-      botonBorrar.dataset.id = mensaje.id;
-      botonBorrar.setAttribute("aria-label", `Borrar mensaje enviado por ${mensaje.nombre}`);
-      botonBorrar.textContent = "Borrar mensaje";
-      tarjeta.append(botonBorrar);
+      if (window.Sesion && window.Sesion.estaIniciada()) {
+        const botonBorrar = document.createElement("button");
+        botonBorrar.type = "button";
+        botonBorrar.dataset.id = mensaje.id;
+        botonBorrar.setAttribute("aria-label", `Borrar mensaje enviado por ${mensaje.nombre}`);
+        botonBorrar.textContent = "Borrar mensaje";
+        tarjeta.append(botonBorrar);
+      }
       elementos.listaMensajes.append(tarjeta);
     });
   }
@@ -127,21 +143,23 @@
       );
       tarjeta.append(crearElemento("p", "Condiciones aceptadas"));
 
-      const botonEditar = document.createElement("button");
-      botonEditar.type = "button";
-      botonEditar.dataset.accion = "editar";
-      botonEditar.dataset.id = usuario.id;
-      botonEditar.setAttribute("aria-label", `Editar usuario ${usuario.nombreUsuario}`);
-      botonEditar.textContent = "Editar";
-      tarjeta.append(botonEditar);
+      if (window.Sesion && window.Sesion.estaIniciada()) {
+        const botonEditar = document.createElement("button");
+        botonEditar.type = "button";
+        botonEditar.dataset.accion = "editar";
+        botonEditar.dataset.id = usuario.id;
+        botonEditar.setAttribute("aria-label", `Editar usuario ${usuario.nombreUsuario}`);
+        botonEditar.textContent = "Editar";
+        tarjeta.append(botonEditar);
 
-      const botonBorrar = document.createElement("button");
-      botonBorrar.type = "button";
-      botonBorrar.dataset.accion = "borrar";
-      botonBorrar.dataset.id = usuario.id;
-      botonBorrar.setAttribute("aria-label", `Borrar usuario ${usuario.nombreUsuario}`);
-      botonBorrar.textContent = "Borrar";
-      tarjeta.append(botonBorrar);
+        const botonBorrar = document.createElement("button");
+        botonBorrar.type = "button";
+        botonBorrar.dataset.accion = "borrar";
+        botonBorrar.dataset.id = usuario.id;
+        botonBorrar.setAttribute("aria-label", `Borrar usuario ${usuario.nombreUsuario}`);
+        botonBorrar.textContent = "Borrar";
+        tarjeta.append(botonBorrar);
+      }
       elementos.listaUsuarios.append(tarjeta);
     });
   }
@@ -245,6 +263,23 @@
       campo.setAttribute("aria-invalid", mensaje ? "true" : "false");
     },
 
+    mostrarErrorAcceso(campo, mensaje) {
+      elementos.erroresAcceso[campo.name].textContent = mensaje || "";
+      campo.setAttribute("aria-invalid", mensaje ? "true" : "false");
+    },
+
+    mostrarEstadoAcceso(mensaje) {
+      elementos.estadoAcceso.textContent = mensaje;
+    },
+
+    actualizarSesion(usuario) {
+      elementos.nombreUsuarioSesion.textContent = usuario
+        ? `Sesión: ${usuario.nombreUsuario}`
+        : "Sin sesión iniciada";
+      elementos.botonCerrarSesion.hidden = !usuario;
+      elementos.formularioAcceso.hidden = Boolean(usuario);
+    },
+
     actualizarContadorMensaje() {
       elementos.contadorMensaje.textContent =
         `${elementos.campoMensaje.value.length} / ${elementos.campoMensaje.maxLength} caracteres`;
@@ -287,8 +322,6 @@
       return {
         nombreUsuario: elementos.campoUsuario.value,
         email: elementos.campoEmailRegistro.value,
-        contrasena: elementos.campoContrasenaRegistro.value,
-        repetirContrasena: elementos.campoRepetirContrasena.value,
         fechaNacimiento: elementos.campoFechaNacimiento.value,
         aceptaCondiciones: elementos.campoAceptaCondiciones.checked
       };
@@ -297,7 +330,7 @@
     rellenarFormularioRegistro(usuario) {
       elementos.campoUsuario.value = usuario.nombreUsuario;
       elementos.campoEmailRegistro.value = usuario.email;
-      elementos.campoFechaNacimiento.value = usuario.fechaNacimiento;
+      elementos.campoFechaNacimiento.value = usuario.fechaNacimiento || "";
       elementos.campoAceptaCondiciones.checked = usuario.aceptaCondiciones;
     },
 
@@ -309,8 +342,6 @@
       [
         elementos.campoUsuario,
         elementos.campoEmailRegistro,
-        elementos.campoContrasenaRegistro,
-        elementos.campoRepetirContrasena,
         elementos.campoFechaNacimiento,
         elementos.campoAceptaCondiciones
       ].forEach((campo) => campo.setAttribute("aria-invalid", "false"));

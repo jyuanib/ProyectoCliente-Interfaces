@@ -172,6 +172,11 @@
       return;
     }
 
+    if (!window.Sesion.estaIniciada()) {
+      UI.mostrarEstadoEnvio("Inicia sesión para borrar mensajes.");
+      return;
+    }
+
     UI.mostrarEstadoEnvio("Borrando mensaje...");
     let eliminado;
     try {
@@ -192,6 +197,15 @@
     } catch (error) {
       UI.renderizarMensajes([]);
       UI.mostrarEstadoEnvio(`El mensaje se borró, pero no se pudo actualizar la lista. ${error.message}`);
+    }
+  });
+
+  window.addEventListener("sesion:cambio", async () => {
+    try {
+      await mostrarMensajes();
+    } catch (error) {
+      UI.renderizarMensajes([]);
+      UI.mostrarEstadoEnvio(`No se pudo actualizar la lista de mensajes. ${error.message}`);
     }
   });
 
