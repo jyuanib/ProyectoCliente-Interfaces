@@ -1,1 +1,20 @@
 node_modules/
+
+# Secretos y credenciales (nunca versionar)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+.npmrc
+.pypirc
+.netrc
+*.tfvars
+*.tfstate
+*.tfstate.*
+kubeconfig
+id_rsa
+id_ed25519

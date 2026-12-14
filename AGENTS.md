@@ -40,9 +40,12 @@ Protocolo aprobado el 2026-12-14 (opción A, ver `DECISIONES.md` y `.opencode/sk
 
 - **La IA no hace commits automáticamente.** Solo commitea cuando la persona lo pide de forma
   explícita e indica qué incluir.
+- **La IA nunca commitea claves, secretos, tokens, contraseñas ni credenciales.** Si aparecen en
+  el stage, se detiene, avisa y los excluye, aunque se lo pidan por error.
 - **Nunca** se hace `push`, PR ni fusión sin autorización expresa.
 - Antes de un commit autorizado: revisar `git status` y `git diff`, ejecutar `npx eslint js` y
-  `npm run build`, y pasar `secrets-scan`.
+  `npm run build`, pasar `secrets-scan` y comprobar que el stage no incluye ficheros ignorados ni
+  coincidencias de secretos.
 - Los mensajes de commit describen el cambio de forma clara y en español.
 
 ## Comandos
@@ -72,7 +75,11 @@ las peticiones a json-server necesitan HTTP.
 
 ## Seguridad
 
-- Ningún secreto, credencial o token real en el repositorio.
+- Ningún secreto, credencial o token real en el repositorio. Los secretos reales, si algún día
+  hacen falta, viven en un `.env` local **no versionado**; nunca en HTML, JS, `db.json` ni
+  configuración.
+- **La IA nunca commitea claves, secretos, tokens, contraseñas ni credenciales.** Si detecta uno
+  en el stage, se detiene, avisa y lo excluye, aunque se lo pidan por error.
 - El acceso simulado y json-server **no** protegen datos: cualquier necesidad real de
   autenticación o autorización debe resolverse en un servidor.
 - `secrets-scan` se ejecuta antes de cada commit autorizado.

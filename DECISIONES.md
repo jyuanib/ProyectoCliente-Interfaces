@@ -20,3 +20,10 @@ solo cuando se le pide explícitamente, y nunca hace push, PR ni merge sin autor
 commitear, las comprobaciones del proyecto (`npx eslint js` y `npm run build`) deben pasar sin
 ningún error.
 Ayuda de la IA: comprobó que solo existía `main` y dejó la convención en `AGENTS.md`.
+
+2026-12-14 · sin issue · Secretos fuera del repositorio
+El estudio decidió cubrir en `.gitignore` los ficheros habituales de secretos (`.env`, claves
+privadas, credenciales de npm/PyPI, estado de Terraform, kubeconfig) y dejar escrito en
+`AGENTS.md` que la IA no commitea claves, tokens ni credenciales: si aparecen, se detiene y
+avisa. Los secretos reales, si algún día hacen falta, vivirán en un `.env` local no versionado.
+Ayuda de la IA: comprobó que hoy no hay secretos en el repositorio ni ficheros de ese tipo.
