@@ -14,8 +14,16 @@
 <body>
 
     <header class="c-cabecera o-cluster">
-        <a href="index.html" class="c-cabecera__logo" aria-label="Inicio"></a>
+        <a href="#/" class="c-cabecera__logo" aria-label="Inicio"></a>
         <nav class="c-cabecera__acciones o-cluster" aria-label="Acciones principales">
+            <button id="boton-buscar" class="c-cabecera__accion" type="button" aria-label="Buscar libros"
+                aria-controls="panel-busqueda" aria-expanded="false" hidden>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+            </button>
             <button id="boton-menu" class="c-cabecera__accion" type="button" aria-label="Abrir menú"
                 aria-controls="menu-principal" aria-expanded="false">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -25,7 +33,7 @@
                     <line x1="3" y1="18" x2="21" y2="18"></line>
                 </svg>
             </button>
-            <a class="c-cabecera__accion" href="tienda-promociones.html" aria-label="Ver carrito">
+            <a class="c-cabecera__accion" href="#/tienda" aria-label="Ver carrito">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                     aria-hidden="true">
                     <circle cx="9" cy="21" r="1"></circle>
@@ -36,21 +44,39 @@
         </nav>
     </header>
 
+    <div id="panel-busqueda" class="c-buscador" role="search" aria-label="Búsqueda y filtros de libros" hidden>
+        <div class="c-buscador__formulario">
+            <p id="nota-buscador" class="c-buscador__nota"></p>
+            <div class="c-buscador__campo">
+                <label for="busqueda-libros">Buscar libros</label>
+                <input id="busqueda-libros" type="search" autocomplete="off"
+                    placeholder="Título, autor u otro dato">
+            </div>
+            <div class="c-buscador__campo">
+                <label for="orden-libros">Ordenar por</label>
+                <select id="orden-libros">
+                    <option value="titulo">Título</option>
+                    <option value="anioPublicacion">Año de publicación</option>
+                </select>
+            </div>
+            <div class="c-buscador__campo">
+                <label for="direccion-orden-libros">Dirección</label>
+                <select id="direccion-orden-libros">
+                    <option value="asc">Ascendente</option>
+                    <option value="desc">Descendente</option>
+                </select>
+            </div>
+            <button id="boton-cerrar-busqueda" class="c-buscador__cerrar" type="button">Cerrar</button>
+        </div>
+    </div>
+
     <nav id="menu-principal" class="c-menu" aria-label="Menú principal" hidden>
         <h2 class="c-menu__titulo">Pantallas</h2>
-        <ul class="c-menu__lista">
-            <li><a class="c-menu__enlace" href="index.html" aria-current="page">index.html</a></li>
-            <li><a class="c-menu__enlace" href="libros-deseados.html">libros-deseados.html</a></li>
-            <li><a class="c-menu__enlace" href="libros-en-posesión.html">libros-en-posesión.html</a></li>
-            <li><a class="c-menu__enlace" href="libros-en-prestamo.html">libros-en-prestamo.html</a></li>
-            <li><a class="c-menu__enlace" href="libros-prestados.html">libros-prestados.html</a></li>
-            <li><a class="c-menu__enlace" href="tienda-promociones.html">tienda-promociones.html</a></li>
-            <li><a class="c-menu__enlace" href="zona-lector.html">zona-lector.html</a></li>
-        </ul>
+        <ul id="menu-pantallas" class="c-menu__lista"></ul>
         <hr class="c-menu__separador">
         <ul class="c-menu__lista">
             <li><a class="c-menu__enlace" id="enlace-contacto" href="#panel-contacto">Contacto</a></li>
-            <li><a class="c-menu__enlace" id="enlace-perfil" href="#panel-usuarios">Perfil</a></li>
+            <li><a class="c-menu__enlace" id="enlace-perfil" href="#/perfil">Perfil</a></li>
         </ul>
         <p id="nombre-usuario-sesion" class="c-menu__sesion" aria-live="polite">Sin sesión iniciada</p>
         <button id="boton-cerrar-sesion" class="boton-contacto" type="button" hidden>
@@ -58,7 +84,139 @@
         </button>
     </nav>
 
-    <main class="o-stack">
+    <p id="anuncio-ruta" class="u-visually-hidden" role="status" aria-live="polite"></p>
+
+    <main id="app" class="o-stack" tabindex="-1"></main>
+
+    <section id="panel-contacto" class="contacto" aria-labelledby="titulo-contacto" hidden>
+        <h1 id="titulo-contacto">Contacta con nosotros</h1>
+        <form id="formulario-contacto" novalidate>
+            <div class="campo-contacto">
+                <label for="contacto-nombre">Nombre</label>
+                <input id="contacto-nombre" name="nombre" type="text" autocomplete="name" required
+                    aria-describedby="error-nombre">
+                <small class="mensaje-error" id="error-nombre"></small>
+            </div>
+
+            <div class="campo-contacto">
+                <label for="contacto-email">Correo electrónico</label>
+                <input id="contacto-email" name="email" type="email" autocomplete="email" required
+                    aria-describedby="error-email">
+                <small class="mensaje-error" id="error-email"></small>
+            </div>
+
+            <div class="campo-contacto">
+                <label for="contacto-telefono">Teléfono <span id="estado-telefono">(opcional)</span></label>
+                <input id="contacto-telefono" name="telefono" type="tel" autocomplete="tel"
+                    inputmode="tel" placeholder="612 345 678" aria-describedby="error-telefono">
+                <small class="mensaje-error" id="error-telefono"></small>
+            </div>
+
+            <label class="opcion-llamada" for="prefiero-llamada">
+                <input id="prefiero-llamada" name="prefieroLlamada" type="checkbox">
+                Prefiero que me llaméis
+            </label>
+
+            <div class="campo-contacto">
+                <label for="contacto-motivo">Motivo</label>
+                <select id="contacto-motivo" name="motivo" required aria-describedby="error-motivo">
+                    <option value="">Selecciona un motivo</option>
+                    <option value="consulta-libro">Consulta sobre un libro</option>
+                    <option value="problema-biblioteca">Problema con mi biblioteca</option>
+                    <option value="sugerencia-libro">Sugerir un libro</option>
+                    <option value="otro">Otro</option>
+                </select>
+                <small class="mensaje-error" id="error-motivo"></small>
+            </div>
+
+            <div class="campo-contacto">
+                <label for="contacto-mensaje">Mensaje</label>
+                <textarea id="contacto-mensaje" name="mensaje" rows="6" minlength="20" maxlength="500"
+                    required aria-describedby="contador-mensaje error-mensaje"></textarea>
+                <div class="ayuda-mensaje">
+                    <small>Entre 20 y 500 caracteres.</small>
+                    <small id="contador-mensaje" aria-live="polite">0 / 500 caracteres</small>
+                </div>
+                <small class="mensaje-error" id="error-mensaje"></small>
+            </div>
+
+            <button class="boton-contacto" type="submit">Enviar mensaje</button>
+            <p id="estado-envio" role="status" aria-live="polite"></p>
+        </form>
+
+        <section class="mensajes-enviados" aria-labelledby="titulo-mensajes">
+            <h2 id="titulo-mensajes">Mensajes enviados</h2>
+            <div id="lista-mensajes" aria-live="polite"></div>
+        </section>
+    </section>
+
+    <section id="panel-usuarios" class="contacto usuarios" aria-labelledby="titulo-usuarios" hidden>
+        <h1 id="titulo-usuarios">Usuarios</h1>
+        <section aria-labelledby="titulo-acceso">
+            <h2 id="titulo-acceso">Iniciar sesión</h2>
+            <form id="formulario-acceso" novalidate>
+                <div class="campo-contacto">
+                    <label for="acceso-usuario">Nombre de usuario</label>
+                    <input id="acceso-usuario" name="usuarioAcceso" type="text" autocomplete="username" required
+                        aria-describedby="error-acceso-usuario">
+                    <small class="mensaje-error" id="error-acceso-usuario"></small>
+                </div>
+                <div class="campo-contacto">
+                    <label for="acceso-email">Correo electrónico</label>
+                    <input id="acceso-email" name="emailAcceso" type="email" autocomplete="email" required
+                        aria-describedby="error-acceso-email">
+                    <small class="mensaje-error" id="error-acceso-email"></small>
+                </div>
+                <button class="boton-contacto" type="submit">Entrar</button>
+                <p id="estado-acceso" role="status" aria-live="polite"></p>
+            </form>
+        </section>
+        <form id="formulario-registro" novalidate>
+            <h2 id="titulo-formulario-registro">Crear usuario</h2>
+            <div class="campo-contacto">
+                <label for="registro-usuario">Nombre de usuario</label>
+                <input id="registro-usuario" name="usuario" type="text" autocomplete="username" required
+                    aria-describedby="error-registro-usuario">
+                <small class="mensaje-error" id="error-registro-usuario"></small>
+            </div>
+
+            <div class="campo-contacto">
+                <label for="registro-email">Correo electrónico</label>
+                <input id="registro-email" name="email" type="email" autocomplete="email" required
+                    aria-describedby="error-registro-email">
+                <small class="mensaje-error" id="error-registro-email"></small>
+            </div>
+
+            <div class="campo-contacto">
+                <label for="registro-fecha-nacimiento">Fecha de nacimiento</label>
+                <input id="registro-fecha-nacimiento" name="fechaNacimiento" type="date" required
+                    aria-describedby="ayuda-fecha-nacimiento error-registro-fecha-nacimiento">
+                <small id="ayuda-fecha-nacimiento"></small>
+                <small class="mensaje-error" id="error-registro-fecha-nacimiento"></small>
+            </div>
+
+            <div class="campo-contacto">
+                <label class="opcion-llamada" for="registro-acepta-condiciones">
+                    <input id="registro-acepta-condiciones" name="aceptaCondiciones" type="checkbox" required
+                        aria-describedby="error-registro-acepta-condiciones">
+                    Acepto las condiciones
+                </label>
+                <small class="mensaje-error" id="error-registro-acepta-condiciones"></small>
+            </div>
+
+            <p>El acceso es simulado, no almacena contraseñas y json-server no protege peticiones directas.</p>
+            <button id="boton-guardar-usuario" class="boton-contacto" type="submit">Crear usuario</button>
+            <button id="boton-cancelar-edicion" class="boton-contacto" type="button" hidden>Cancelar edición</button>
+            <p id="estado-registro" role="status" aria-live="polite"></p>
+        </form>
+
+        <section class="usuarios-registrados" aria-labelledby="subtitulo-usuarios">
+            <h2 id="subtitulo-usuarios">Usuarios registrados</h2>
+            <div id="lista-usuarios" aria-live="polite"></div>
+        </section>
+    </section>
+
+    <template id="vista-inicio">
         <h1 class="u-visually-hidden">Biblioteca personal</h1>
         <img src="img/estantería.png" alt="Estantería con el total de libros" class="c-banner">
 
@@ -72,159 +230,461 @@
                 <a class="c-enlace-portada" href="zona-lector.html">
                     <img class="c-tarjeta__imagen" src="img/Nacidos_de_la_bruma_1.webp" alt="Nacidos de la bruma 1">
                 </a>
-                <a href="libros-en-prestamo.html" class="c-btn-categoria">En préstamo</a>
+                <a href="#/libros/en-prestamo" class="c-btn-categoria">En préstamo</a>
             </article>
 
             <article class="c-tarjeta o-stack">
                 <a class="c-enlace-portada" href="zona-lector.html">
                     <img class="c-tarjeta__imagen" src="img/Nacidos_de_la_bruma_2.webp" alt="Nacidos de la bruma 2">
                 </a>
-                <a href="libros-deseados.html" class="c-btn-categoria">Deseados</a>
+                <a href="#/libros/deseados" class="c-btn-categoria">Deseados</a>
             </article>
 
             <article class="c-tarjeta o-stack">
                 <a class="c-enlace-portada" href="zona-lector.html">
                     <img class="c-tarjeta__imagen" src="img/nacidos_de_la_bruma_3.webp" alt="Nacidos de la bruma 3">
                 </a>
-                <a href="libros-en-posesión.html" class="c-btn-categoria">En posesión</a>
+                <a href="#/libros/en-posesion" class="c-btn-categoria">En posesión</a>
             </article>
 
             <article class="c-tarjeta o-stack">
                 <a class="c-enlace-portada" href="zona-lector.html">
                     <img class="c-tarjeta__imagen" src="img/Nacidos_de_la_bruma_4.webp" alt="Nacidos de la bruma 4">
                 </a>
-                <a href="libros-prestados.html" class="c-btn-categoria">Prestados</a>
+                <a href="#/libros/prestados" class="c-btn-categoria">Prestados</a>
             </article>
         </section>
+    </template>
 
-        <section id="panel-contacto" class="contacto" aria-labelledby="titulo-contacto" hidden>
-            <h1 id="titulo-contacto">Contacta con nosotros</h1>
-            <form id="formulario-contacto" novalidate>
-                <div class="campo-contacto">
-                    <label for="contacto-nombre">Nombre</label>
-                    <input id="contacto-nombre" name="nombre" type="text" autocomplete="name" required
-                        aria-describedby="error-nombre">
-                    <small class="mensaje-error" id="error-nombre"></small>
-                </div>
+    <template id="vista-404">
+        <h1>Página no encontrada</h1>
+        <p>La ruta <code id="ruta-no-encontrada"></code> no existe en LibreryPorts.</p>
+        <p><a class="c-enlace-volver" href="#/">Volver al inicio</a></p>
+    </template>
 
-                <div class="campo-contacto">
-                    <label for="contacto-email">Correo electrónico</label>
-                    <input id="contacto-email" name="email" type="email" autocomplete="email" required
-                        aria-describedby="error-email">
-                    <small class="mensaje-error" id="error-email"></small>
-                </div>
-
-                <div class="campo-contacto">
-                    <label for="contacto-telefono">Teléfono <span id="estado-telefono">(opcional)</span></label>
-                    <input id="contacto-telefono" name="telefono" type="tel" autocomplete="tel"
-                        inputmode="tel" placeholder="612 345 678" aria-describedby="error-telefono">
-                    <small class="mensaje-error" id="error-telefono"></small>
-                </div>
-
-                <label class="opcion-llamada" for="prefiero-llamada">
-                    <input id="prefiero-llamada" name="prefieroLlamada" type="checkbox">
-                    Prefiero que me llaméis
-                </label>
-
-                <div class="campo-contacto">
-                    <label for="contacto-motivo">Motivo</label>
-                    <select id="contacto-motivo" name="motivo" required aria-describedby="error-motivo">
-                        <option value="">Selecciona un motivo</option>
-                        <option value="consulta-libro">Consulta sobre un libro</option>
-                        <option value="problema-biblioteca">Problema con mi biblioteca</option>
-                        <option value="sugerencia-libro">Sugerir un libro</option>
-                        <option value="otro">Otro</option>
-                    </select>
-                    <small class="mensaje-error" id="error-motivo"></small>
-                </div>
-
-                <div class="campo-contacto">
-                    <label for="contacto-mensaje">Mensaje</label>
-                    <textarea id="contacto-mensaje" name="mensaje" rows="6" minlength="20" maxlength="500"
-                        required aria-describedby="contador-mensaje error-mensaje"></textarea>
-                    <div class="ayuda-mensaje">
-                        <small>Entre 20 y 500 caracteres.</small>
-                        <small id="contador-mensaje" aria-live="polite">0 / 500 caracteres</small>
-                    </div>
-                    <small class="mensaje-error" id="error-mensaje"></small>
-                </div>
-
-                <button class="boton-contacto" type="submit">Enviar mensaje</button>
-                <p id="estado-envio" role="status" aria-live="polite"></p>
-            </form>
-
-            <section class="mensajes-enviados" aria-labelledby="titulo-mensajes">
-                <h2 id="titulo-mensajes">Mensajes enviados</h2>
-                <div id="lista-mensajes" aria-live="polite"></div>
-            </section>
+    <template id="vista-prestamo">
+        <section class="c-prestamos o-stack" aria-labelledby="titulo-prestamos">
+            <h1 class="u-visually-hidden" id="titulo-prestamos">Libros en préstamo</h1>
+            <ul id="lista-libros" class="c-prestamos__lista o-stack"></ul>
         </section>
 
-        <section id="panel-usuarios" class="contacto usuarios" aria-labelledby="titulo-usuarios" hidden>
-            <h1 id="titulo-usuarios">Usuarios</h1>
-            <section aria-labelledby="titulo-acceso">
-                <h2 id="titulo-acceso">Iniciar sesión</h2>
-                <form id="formulario-acceso" novalidate>
-                    <div class="campo-contacto">
-                        <label for="acceso-usuario">Nombre de usuario</label>
-                        <input id="acceso-usuario" name="usuarioAcceso" type="text" autocomplete="username" required
-                            aria-describedby="error-acceso-usuario">
-                        <small class="mensaje-error" id="error-acceso-usuario"></small>
-                    </div>
-                    <div class="campo-contacto">
-                        <label for="acceso-email">Correo electrónico</label>
-                        <input id="acceso-email" name="emailAcceso" type="email" autocomplete="email" required
-                            aria-describedby="error-acceso-email">
-                        <small class="mensaje-error" id="error-acceso-email"></small>
-                    </div>
-                    <button class="boton-contacto" type="submit">Entrar</button>
-                    <p id="estado-acceso" role="status" aria-live="polite"></p>
-                </form>
-            </section>
-            <form id="formulario-registro" novalidate>
-                <h2 id="titulo-formulario-registro">Crear usuario</h2>
-                <div class="campo-contacto">
-                    <label for="registro-usuario">Nombre de usuario</label>
-                    <input id="registro-usuario" name="usuario" type="text" autocomplete="username" required
-                        aria-describedby="error-registro-usuario">
-                    <small class="mensaje-error" id="error-registro-usuario"></small>
+        <template id="plantilla-libro">
+            <li class="c-libro-prestamo">
+                <a class="c-enlace-portada" href="zona-lector.html">
+                    <img class="c-libro-prestamo__portada" src="img/Nacidos_de_la_bruma_1.webp"
+                        alt="Portada de El héroe de las eras">
+                </a>
+                <div class="c-libro-prestamo__informacion">
+                    <h2 class="c-libro-prestamo__titulo">El héroe de las eras</h2>
+                    <p class="c-libro-prestamo__autor">Brandon Sanderson</p>
                 </div>
-
-                <div class="campo-contacto">
-                    <label for="registro-email">Correo electrónico</label>
-                    <input id="registro-email" name="email" type="email" autocomplete="email" required
-                        aria-describedby="error-registro-email">
-                    <small class="mensaje-error" id="error-registro-email"></small>
+                <span class="c-libro-prestamo__estado">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" aria-hidden="true">
+                        <path d="m5 12 4 4L19 6"></path>
+                    </svg>
+                    <span class="u-visually-hidden">En préstamo</span>
+                </span>
+            </li>
+            <li class="c-libro-prestamo">
+                <a class="c-enlace-portada" href="zona-lector.html">
+                    <img class="c-libro-prestamo__portada" src="img/Nacidos_de_la_bruma_2.webp"
+                        alt="Portada de El pozo de la Ascensión">
+                </a>
+                <div class="c-libro-prestamo__informacion">
+                    <h2 class="c-libro-prestamo__titulo">El pozo de la Ascensión</h2>
+                    <p class="c-libro-prestamo__autor">Brandon Sanderson</p>
                 </div>
-
-                <div class="campo-contacto">
-                    <label for="registro-fecha-nacimiento">Fecha de nacimiento</label>
-                    <input id="registro-fecha-nacimiento" name="fechaNacimiento" type="date" required
-                        aria-describedby="ayuda-fecha-nacimiento error-registro-fecha-nacimiento">
-                    <small id="ayuda-fecha-nacimiento"></small>
-                    <small class="mensaje-error" id="error-registro-fecha-nacimiento"></small>
+                <span class="c-libro-prestamo__estado">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" aria-hidden="true">
+                        <path d="m5 12 4 4L19 6"></path>
+                    </svg>
+                    <span class="u-visually-hidden">En préstamo</span>
+                </span>
+            </li>
+            <li class="c-libro-prestamo">
+                <a class="c-enlace-portada" href="zona-lector.html">
+                    <img class="c-libro-prestamo__portada" src="img/nacidos_de_la_bruma_3.webp"
+                        alt="Portada de Nacidos de la bruma">
+                </a>
+                <div class="c-libro-prestamo__informacion">
+                    <h2 class="c-libro-prestamo__titulo">Nacidos de la bruma</h2>
+                    <p class="c-libro-prestamo__autor">Brandon Sanderson</p>
                 </div>
+                <span class="c-libro-prestamo__estado">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" aria-hidden="true">
+                        <path d="m5 12 4 4L19 6"></path>
+                    </svg>
+                    <span class="u-visually-hidden">En préstamo</span>
+                </span>
+            </li>
+        </template>
+    </template>
 
-                <div class="campo-contacto">
-                    <label class="opcion-llamada" for="registro-acepta-condiciones">
-                        <input id="registro-acepta-condiciones" name="aceptaCondiciones" type="checkbox" required
-                            aria-describedby="error-registro-acepta-condiciones">
-                        Acepto las condiciones
-                    </label>
-                    <small class="mensaje-error" id="error-registro-acepta-condiciones"></small>
-                </div>
-
-                <p>El acceso es simulado, no almacena contraseñas y json-server no protege peticiones directas.</p>
-                <button id="boton-guardar-usuario" class="boton-contacto" type="submit">Crear usuario</button>
-                <button id="boton-cancelar-edicion" class="boton-contacto" type="button" hidden>Cancelar edición</button>
-                <p id="estado-registro" role="status" aria-live="polite"></p>
-            </form>
-
-            <section class="usuarios-registrados" aria-labelledby="subtitulo-usuarios">
-                <h2 id="subtitulo-usuarios">Usuarios registrados</h2>
-                <div id="lista-usuarios" aria-live="polite"></div>
-            </section>
+    <template id="vista-deseados">
+        <section class="c-libros-deseados o-stack" aria-labelledby="titulo-deseados">
+            <h1 class="u-visually-hidden" id="titulo-deseados">Libros deseados</h1>
+            <ul id="lista-libros" class="c-libros-deseados__lista o-stack"></ul>
         </section>
-    </main>
+
+        <template id="plantilla-libro">
+            <li class="c-libro-deseado">
+                <a class="c-enlace-portada" href="zona-lector.html">
+                    <img class="c-libro-deseado__portada" src="img/Nacidos_de_la_bruma_1.webp"
+                        alt="Portada de El héroe de las eras">
+                </a>
+                <div class="c-libro-deseado__informacion">
+                    <h2 class="c-libro-deseado__titulo">El héroe de las eras</h2>
+                    <p class="c-libro-deseado__autor">Brandon Sanderson</p>
+                </div>
+                <span class="c-libro-deseado__estado">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" aria-hidden="true">
+                        <path d="m12 21.35-1.45-1.32C5.4 15.36 2 12.28 2 8.5A5.5 5.5 0 0 1 7.5 3
+                            c1.74 0 3.41.81 4.5 2.09A5.96 5.96 0 0 1 16.5 3 5.5 5.5 0 0 1 22 8.5
+                            c0 3.78-3.4 6.86-8.55 11.54Z"></path>
+                    </svg>
+                    <span class="u-visually-hidden">Deseado</span>
+                </span>
+            </li>
+            <li class="c-libro-deseado">
+                <a class="c-enlace-portada" href="zona-lector.html">
+                    <img class="c-libro-deseado__portada" src="img/Nacidos_de_la_bruma_2.webp"
+                        alt="Portada de El pozo de la Ascensión">
+                </a>
+                <div class="c-libro-deseado__informacion">
+                    <h2 class="c-libro-deseado__titulo">El pozo de la Ascensión</h2>
+                    <p class="c-libro-deseado__autor">Brandon Sanderson</p>
+                </div>
+                <span class="c-libro-deseado__estado">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" aria-hidden="true">
+                        <path d="m12 21.35-1.45-1.32C5.4 15.36 2 12.28 2 8.5A5.5 5.5 0 0 1 7.5 3
+                            c1.74 0 3.41.81 4.5 2.09A5.96 5.96 0 0 1 16.5 3 5.5 5.5 0 0 1 22 8.5
+                            c0 3.78-3.4 6.86-8.55 11.54Z"></path>
+                    </svg>
+                    <span class="u-visually-hidden">Deseado</span>
+                </span>
+            </li>
+            <li class="c-libro-deseado">
+                <a class="c-enlace-portada" href="zona-lector.html">
+                    <img class="c-libro-deseado__portada" src="img/nacidos_de_la_bruma_3.webp"
+                        alt="Portada de Nacidos de la bruma">
+                </a>
+                <div class="c-libro-deseado__informacion">
+                    <h2 class="c-libro-deseado__titulo">Nacidos de la bruma</h2>
+                    <p class="c-libro-deseado__autor">Brandon Sanderson</p>
+                </div>
+                <span class="c-libro-deseado__estado">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" aria-hidden="true">
+                        <path d="m12 21.35-1.45-1.32C5.4 15.36 2 12.28 2 8.5A5.5 5.5 0 0 1 7.5 3
+                            c1.74 0 3.41.81 4.5 2.09A5.96 5.96 0 0 1 16.5 3 5.5 5.5 0 0 1 22 8.5
+                            c0 3.78-3.4 6.86-8.55 11.54Z"></path>
+                    </svg>
+                    <span class="u-visually-hidden">Deseado</span>
+                </span>
+            </li>
+        </template>
+    </template>
+
+    <template id="vista-posesion">
+        <section class="c-libros-en-posesion o-stack" aria-labelledby="titulo-posesion">
+            <h1 class="u-visually-hidden" id="titulo-posesion">Libros en posesión</h1>
+            <ul id="lista-libros" class="c-libros-en-posesion__lista o-stack"></ul>
+        </section>
+
+        <template id="plantilla-libro">
+            <li class="c-libro-en-posesion">
+                <a class="c-enlace-portada" href="zona-lector.html">
+                    <img class="c-libro-en-posesion__portada" src="img/Nacidos_de_la_bruma_1.webp"
+                        alt="Portada de El héroe de las eras">
+                </a>
+                <div class="c-libro-en-posesion__informacion">
+                    <h2 class="c-libro-en-posesion__titulo">El héroe de las eras</h2>
+                    <p class="c-libro-en-posesion__autor">Brandon Sanderson</p>
+                </div>
+                <span class="c-libro-en-posesion__estado">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" aria-hidden="true">
+                        <path d="m5 12 4 4L19 6"></path>
+                    </svg>
+                    <span class="u-visually-hidden">En posesión</span>
+                </span>
+            </li>
+            <li class="c-libro-en-posesion">
+                <a class="c-enlace-portada" href="zona-lector.html">
+                    <img class="c-libro-en-posesion__portada" src="img/Nacidos_de_la_bruma_2.webp"
+                        alt="Portada de El pozo de la Ascensión">
+                </a>
+                <div class="c-libro-en-posesion__informacion">
+                    <h2 class="c-libro-en-posesion__titulo">El pozo de la Ascensión</h2>
+                    <p class="c-libro-en-posesion__autor">Brandon Sanderson</p>
+                </div>
+                <span class="c-libro-en-posesion__estado">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" aria-hidden="true">
+                        <path d="m5 12 4 4L19 6"></path>
+                    </svg>
+                    <span class="u-visually-hidden">En posesión</span>
+                </span>
+            </li>
+            <li class="c-libro-en-posesion">
+                <a class="c-enlace-portada" href="zona-lector.html">
+                    <img class="c-libro-en-posesion__portada" src="img/nacidos_de_la_bruma_3.webp"
+                        alt="Portada de Nacidos de la bruma">
+                </a>
+                <div class="c-libro-en-posesion__informacion">
+                    <h2 class="c-libro-en-posesion__titulo">Nacidos de la bruma</h2>
+                    <p class="c-libro-en-posesion__autor">Brandon Sanderson</p>
+                </div>
+                <span class="c-libro-en-posesion__estado">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" aria-hidden="true">
+                        <path d="m5 12 4 4L19 6"></path>
+                    </svg>
+                    <span class="u-visually-hidden">En posesión</span>
+                </span>
+            </li>
+        </template>
+    </template>
+
+    <template id="vista-prestados">
+        <section class="c-libros-prestados o-stack" aria-labelledby="titulo-prestados">
+            <h1 class="u-visually-hidden" id="titulo-prestados">Libros prestados</h1>
+            <ul id="lista-libros" class="c-libros-prestados__lista o-stack"></ul>
+        </section>
+
+        <template id="plantilla-libro">
+            <li class="c-libro-cedido">
+                <a class="c-enlace-portada" href="zona-lector.html">
+                    <img class="c-libro-cedido__portada" src="img/Nacidos_de_la_bruma_1.webp"
+                        alt="Portada de El héroe de las eras">
+                </a>
+                <div class="c-libro-cedido__informacion">
+                    <h2 class="c-libro-cedido__titulo">El héroe de las eras</h2>
+                    <p class="c-libro-cedido__autor">Brandon Sanderson</p>
+                </div>
+                <span class="c-libro-cedido__estado">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" aria-hidden="true">
+                        <path d="m5 12 4 4L19 6"></path>
+                    </svg>
+                    <span class="u-visually-hidden">Prestado</span>
+                </span>
+            </li>
+            <li class="c-libro-cedido">
+                <a class="c-enlace-portada" href="zona-lector.html">
+                    <img class="c-libro-cedido__portada" src="img/Nacidos_de_la_bruma_2.webp"
+                        alt="Portada de El pozo de la Ascensión">
+                </a>
+                <div class="c-libro-cedido__informacion">
+                    <h2 class="c-libro-cedido__titulo">El pozo de la Ascensión</h2>
+                    <p class="c-libro-cedido__autor">Brandon Sanderson</p>
+                </div>
+                <span class="c-libro-cedido__estado">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" aria-hidden="true">
+                        <path d="m5 12 4 4L19 6"></path>
+                    </svg>
+                    <span class="u-visually-hidden">Prestado</span>
+                </span>
+            </li>
+            <li class="c-libro-cedido">
+                <a class="c-enlace-portada" href="zona-lector.html">
+                    <img class="c-libro-cedido__portada" src="img/nacidos_de_la_bruma_3.webp"
+                        alt="Portada de Nacidos de la bruma">
+                </a>
+                <div class="c-libro-cedido__informacion">
+                    <h2 class="c-libro-cedido__titulo">Nacidos de la bruma</h2>
+                    <p class="c-libro-cedido__autor">Brandon Sanderson</p>
+                </div>
+                <span class="c-libro-cedido__estado">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" aria-hidden="true">
+                        <path d="m5 12 4 4L19 6"></path>
+                    </svg>
+                    <span class="u-visually-hidden">Prestado</span>
+                </span>
+            </li>
+        </template>
+    </template>
+
+    <template id="vista-tienda">
+        <section class="c-tienda o-stack" id="catalogo" aria-labelledby="titulo-tienda">
+            <h1 class="u-visually-hidden" id="titulo-tienda">Tu tienda</h1>
+            <nav class="c-tienda__navegacion" aria-label="Navegación de la tienda">
+                <button id="filtro-tienda-rebajas" class="c-tienda__enlace" type="button"
+                    aria-pressed="false">¡En rebaja justo ahora!</button>
+                <button id="filtro-tienda-todos" class="c-tienda__enlace" type="button"
+                    aria-pressed="true">Tu tienda</button>
+            </nav>
+            <p id="estado-libros" class="c-estado-libros" role="status" aria-live="polite"></p>
+            <ul id="lista-libros" class="c-tienda__lista o-stack" aria-label="Libros disponibles"></ul>
+        </section>
+
+        <template id="plantilla-libro">
+            <li class="c-tienda__libro">
+                <a class="c-enlace-portada" href="zona-lector.html">
+                    <img class="c-tienda__portada" src="img/Nacidos_de_la_bruma_1.webp"
+                        alt="Portada de El héroe de las eras">
+                </a>
+                <div class="c-tienda__informacion">
+                    <h2 class="c-tienda__titulo">El héroe de las eras</h2>
+                    <p class="c-tienda__autor">Brandon Sanderson</p>
+                </div>
+                <span class="c-tienda__estado" aria-label="Disponible">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" aria-hidden="true">
+                        <path d="m5 12 4 4L19 6"></path>
+                    </svg>
+                    <span class="u-visually-hidden">Disponible</span>
+                </span>
+            </li>
+            <li class="c-tienda__libro">
+                <a class="c-enlace-portada" href="zona-lector.html">
+                    <img class="c-tienda__portada" src="img/Nacidos_de_la_bruma_2.webp"
+                        alt="Portada de El pozo de la Ascensión">
+                </a>
+                <div class="c-tienda__informacion">
+                    <h2 class="c-tienda__titulo">El pozo de la Ascensión</h2>
+                    <p class="c-tienda__autor">Brandon Sanderson</p>
+                </div>
+                <span class="c-tienda__estado" aria-label="Disponible">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" aria-hidden="true">
+                        <path d="m5 12 4 4L19 6"></path>
+                    </svg>
+                    <span class="u-visually-hidden">Disponible</span>
+                </span>
+            </li>
+            <li class="c-tienda__libro">
+                <a class="c-enlace-portada" href="zona-lector.html">
+                    <img class="c-tienda__portada" src="img/nacidos_de_la_bruma_3.webp"
+                        alt="Portada de Nacidos de la bruma">
+                </a>
+                <div class="c-tienda__informacion">
+                    <h2 class="c-tienda__titulo">Nacidos de la bruma</h2>
+                    <p class="c-tienda__autor">Brandon Sanderson</p>
+                </div>
+                <span class="c-tienda__estado" aria-label="Disponible">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" aria-hidden="true">
+                        <path d="m5 12 4 4L19 6"></path>
+                    </svg>
+                    <span class="u-visually-hidden">Disponible</span>
+                </span>
+            </li>
+        </template>
+    </template>
+
+    <template id="vista-lector">
+        <section class="c-lector-visor o-stack" aria-labelledby="titulo-lector">
+            <h1 class="u-visually-hidden" id="titulo-lector">Zona de lectura</h1>
+
+            <article class="c-lector__cabecera o-stack">
+                <img id="lector-portada" class="c-lector__portada" src="" alt="Portada del libro">
+                <div class="c-lector__datos o-stack">
+                    <h2 id="lector-titulo" class="c-lector__titulo">Cargando libro…</h2>
+                    <p id="lector-autor" class="c-lector__autor"></p>
+                    <p id="lector-aviso" class="c-lector__aviso c-lector__aviso--ejemplo" hidden>
+                        Páginas de ejemplo
+                    </p>
+                </div>
+            </article>
+
+            <article class="c-lector__pagina-box" id="lector-pagina-box">
+                <div class="c-lector__pagina" id="lector-pagina" lang="es">
+                    <p id="lector-cargando" class="c-lector__cargando">Cargando página…</p>
+                </div>
+                <p id="lector-sin-paginas" class="c-lector__mensaje c-lector__mensaje--vacio" hidden>
+                    Este libro todavía no tiene páginas de ejemplo.
+                </p>
+                <p id="lector-error-pagina" class="c-lector__mensaje c-lector__mensaje--error" hidden>
+                    No se pudieron cargar las páginas.
+                </p>
+                <button id="lector-volver-inicio" class="c-lector__volver" type="button" hidden>
+                    Volver al inicio
+                </button>
+            </article>
+
+            <nav class="c-lector__controles" aria-label="Controles de lectura">
+                <div class="c-lector__grupo">
+                    <button id="lector-anterior" class="c-lector__control" type="button" aria-label="Página anterior" disabled>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.7" aria-hidden="true">
+                            <path d="M9 14 4 9l5-5"></path>
+                            <path d="M4 9h10a6 6 0 0 1 0 12h-2"></path>
+                        </svg>
+                    </button>
+                    <button id="lector-siguiente" class="c-lector__control" type="button" aria-label="Página siguiente" disabled>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.7" aria-hidden="true">
+                            <path d="m15 14 5-5-5-5"></path>
+                            <path d="M20 9H10a6 6 0 0 0 0 12h2"></path>
+                        </svg>
+                    </button>
+                    <output id="lector-progreso-texto" class="c-lector__progreso-texto" aria-live="polite">Página 0 de 0</output>
+                </div>
+                <div class="c-lector__grupo">
+                    <button id="lector-tamano" class="c-lector__control" type="button" aria-label="Aumentar tamaño de letra">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.7" aria-hidden="true">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                    </button>
+                    <button id="lector-tema" class="c-lector__control" type="button" aria-label="Cambiar tema de lectura">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.7" aria-hidden="true">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 1 21 12.79"></path>
+                        </svg>
+                    </button>
+                    <button id="lector-descargar" class="c-lector__control" type="button" aria-label="Descargar el libro">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.7" aria-hidden="true">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                    </button>
+                </div>
+            </nav>
+
+            <div id="lector-estado" class="c-lector__estado" role="status" aria-live="polite"></div>
+        </section>
+    </template>
+
+    <template id="vista-acceso">
+        <section class="c-acceso o-stack" aria-labelledby="titulo-acceso">
+            <h1 id="titulo-acceso">Acceso a tu biblioteca</h1>
+            <p class="c-acceso__aviso">
+                Acceso simulado para la prueba: indica tu nombre de usuario o correo. No se requiere contraseña.
+            </p>
+            <form id="formulario-acceso-vista" novalidate>
+                <div class="campo-acceso">
+                    <label for="acceso-usuario-vista">Usuario o correo</label>
+                    <input id="acceso-usuario-vista" type="text" required
+                        placeholder="tu nombre o correo">
+                    <small class="mensaje-error" id="error-acceso-vista"></small>
+                </div>
+                <button id="boton-entrar-vista" type="button">Entrar</button>
+            </form>
+            <p id="estado-acceso-vista" class="c-estado-acceso" role="status" aria-live="polite"></p>
+        </section>
+    </template>
+
+    <template id="vista-perfil">
+        <section class="c-perfil o-stack" aria-labelledby="titulo-perfil">
+            <h1 id="titulo-perfil">Tu perfil</h1>
+            <p id="perfil-datos"></p>
+            <button id="boton-cerrar-sesion-perfil" type="button">Cerrar sesión</button>
+            <p><a class="c-enlace-volver" href="#/">Volver al inicio</a></p>
+        </section>
+    </template>
 
     <script src="js/almacen.js"></script>
     <script src="js/validacion.js"></script>
@@ -234,6 +694,14 @@
     <script src="js/contacto.js"></script>
     <script src="js/registro.js"></script>
     <script src="js/main.js"></script>
+    <script src="js/listado-libros.js"></script>
+    <script src="js/vistas/inicio.js"></script>
+    <script src="js/vistas/no-encontrada.js"></script>
+    <script src="js/vistas/listado.js"></script>
+    <script src="js/vistas/lector.js"></script>
+    <script src="js/vistas/acceso.js"></script>
+    <script src="js/vistas/perfil.js"></script>
+    <script src="js/router.js"></script>
 </body>
 
 </html>
