@@ -184,5 +184,46 @@
     }
   ],
   "usuarios": [],
-  "mensajes": []
+  "mensajes": [
+    {
+      "nombre": "juan perez",
+      "email": "juan.perez@ejemplo.com",
+      "telefono": "612345678",
+      "prefieroLlamada": false,
+      "motivo": "Consulta sobre un libro",
+      "texto": "afdbfbcvtbghdnnjmhesdv",
+      "fecha": "2026-12-14T08:34:11.515Z",
+      "id": 1
+    },
+    {
+      "nombre": "juan perez",
+      "email": "juan.perez@ejemplo.com",
+      "telefono": "",
+      "prefieroLlamada": false,
+      "motivo": "Problema con mi biblioteca",
+      "texto": "najv sdkg rj bfvbgfo bf",
+      "fecha": "2026-12-14T08:36:01.818Z",
+      "id": 2
+    },
+    {
+      "nombre": "paco perez",
+      "email": "paco.perez@ejemplo.com",
+      "telefono": "",
+      "prefieroLlamada": false,
+      "motivo": "Consulta sobre un libro",
+      "texto": "sthgfdhgfhfghgfhfdghgfh",
+      "fecha": "2026-12-14T08:46:09.898Z",
+      "id": 3
+    },
+    {
+      "nombre": "Paco perez",
+      "email": "paco.perez@ejemplo.com",
+      "telefono": "",
+      "prefieroLlamada": false,
+      "motivo": "Sugerir un libro",
+      "texto": "ghffnadofnsjdngjifnd",
+      "fecha": "2026-12-14T08:46:57.162Z",
+      "id": 4
+    }
+  ]
 }

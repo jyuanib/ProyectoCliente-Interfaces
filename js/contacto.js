@@ -58,8 +58,12 @@
     UI.limpiarEstadoEnvio();
   }
 
-  function guardarContactoRecordado(nombre, email) {
-    localStorage.setItem(CLAVE_CONTACTO_RECORDADO, JSON.stringify({ nombre, email }));
+  function guardarContactoRecordado(nombre, email, telefono) {
+    const datos = { nombre, email};
+    if (telefono !== "" && window.Validacion.validarTelefono(telefono) === null){
+      datos.telefono = telefono;
+    }
+    localStorage.setItem('contactorecordado', JSON.stringify(datos));
   }
 
   function rellenarContactoRecordado() {
@@ -83,14 +87,23 @@
       typeof datos !== "object" ||
       Array.isArray(datos) ||
       typeof datos.nombre !== "string" ||
-      typeof datos.email !== "string"
+      typeof datos.email !== "string" ||
+      (datos.telefono !== undefined && typeof datos.telefono !== "string")
+
     ) {
       console.warn("Los datos de contacto guardados no tienen un formato válido.");
       localStorage.removeItem(CLAVE_CONTACTO_RECORDADO);
       return;
     }
 
-    UI.rellenarContactoRecordado(datos.nombre, datos.email);
+    const telefonoValido = 
+    typeof datos.telefono === "string" &&
+    datos.telefono !== "" &&
+    window.Validacion.validarTelefono(datos.telefono) === null
+      ? datos.telefono
+      : "";
+
+    UI.rellenarContactoRecordado(datos.nombre, datos.email, telefonoValido);
   }
 
   async function cargarMensajesIniciales() {
@@ -129,7 +142,7 @@
       return;
     }
 
-    guardarContactoRecordado(mensaje.nombre, mensaje.email);
+    guardarContactoRecordado(mensaje.nombre, mensaje.email, mensaje.telefono);
     UI.limpiarFormularioContacto();
     camposTocados.clear();
     rellenarContactoRecordado();
@@ -156,6 +169,20 @@
       }
     });
     UI.mostrarError(campo, null);
+
+    campoTelefono.addEventListener("blur", () => {
+      const telefono = campoTelefono.value.trim();
+
+      if (Validacion.validarTelefono(telefono) === null){
+        guardarContactoRecordado(
+          campoNombre.value.trim(),
+          campoEmail.value.trim(),
+          telefono
+        );
+      }else{
+        UI.mostrarERROR(campoTelefono, "Teléfono no válido");
+      }
+    })
   });
 
   preferirLlamada.addEventListener("change", actualizarRequisitoTelefono);

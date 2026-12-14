@@ -305,9 +305,10 @@
       elementos.formularioContacto.reset();
     },
 
-    rellenarContactoRecordado(nombre, email) {
+    rellenarContactoRecordado(nombre, email, telefono) {
       elementos.campoNombre.value = nombre;
       elementos.campoEmail.value = email;
+      elementos.campoTelefono.value = telefono ?? "";
     },
 
     limpiarEstadoEnvio() {
