@@ -31,6 +31,16 @@
   outline-offset: 0.2rem;
 }
 
+button.c-tienda__enlace {
+  inline-size: 100%;
+  border: 0;
+  cursor: pointer;
+}
+
+.c-tienda__enlace[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 0.2rem var(--color-text);
+}
+
 .c-tienda__lista {
   margin: 0;
   padding: 0;
