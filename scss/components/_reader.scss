@@ -72,3 +72,176 @@
     inline-size: 86%;
   }
 }
+
+/* ---------- Zona de lectura de la SPA ---------- */
+
+.c-lector-visor {
+  min-block-size: 0;
+  overflow: auto;
+  border: 2px solid #168cff;
+  background-color: #ffffff;
+  color: #242424;
+}
+
+.c-lector__cabecera {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-block: var(--space-1);
+  padding-inline: clamp(0.75rem, 3vw, 1.5rem);
+  background-color: var(--color-surface);
+  border-radius: var(--radius-component);
+}
+
+.c-lector__portada {
+  inline-size: clamp(6rem, 25vw, 10rem);
+  block-size: auto;
+  border-radius: var(--radius-component);
+  align-self: start;
+}
+
+.c-lector__datos {
+  flex: 1;
+}
+
+.c-lector__titulo {
+  margin: 0;
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.c-lector__autor {
+  margin: 0;
+  font-size: clamp(0.9rem, 2vw, 1.1rem);
+  color: var(--color-text);
+  opacity: 0.85;
+}
+
+.c-lector__aviso {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.c-lector__aviso--ejemplo {
+  background-color: rgb(179 48 64 / 12%);
+  border-radius: 0.5rem;
+  padding: 0.25rem 0.5rem;
+  align-self: start;
+}
+
+.c-lector__pagina-box {
+  min-block-size: 0;
+  overflow-y: auto;
+  padding: clamp(1rem, 3vw, 2rem);
+}
+
+.c-lector__pagina {
+  inline-size: min(80%, 48rem);
+  margin-inline: auto;
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: 2.7;
+  color: var(--color-text);
+}
+
+.c-lector__pagina h3 {
+  margin-block: 0 0.75em;
+  font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+.c-lector__pagina p {
+  margin: 0 0 0.75em;
+  text-align: justify;
+}
+
+.c-lector__tamano--pequeno {
+  font-size: clamp(0.85rem, 1.5vw, 1rem);
+}
+
+.c-lector__tamano--medio {
+  font-size: clamp(1rem, 1.75vw, 1.25rem);
+}
+
+.c-lector__tamano--grande {
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+}
+
+.c-lector__pagina-box--sepia {
+  background-color: #f5ecd9;
+  color: #4a3a2a;
+}
+
+.c-lector__pagina-box--sepia .c-lector__pagina h3 {
+  color: #8a5a2b;
+}
+
+.c-lector__progreso-texto {
+  font-size: 0.9rem;
+  color: var(--color-text);
+  opacity: 0.8;
+}
+
+.c-lector__estado {
+  min-block-size: 1.5rem;
+  font-size: 0.9rem;
+  color: var(--color-text);
+  opacity: 0.8;
+}
+
+.c-lector__mensaje,
+.c-lector__cargando {
+  margin: 0;
+  padding: var(--space-2);
+  text-align: center;
+  color: var(--color-text);
+  opacity: 0.7;
+}
+
+.c-lector__mensaje--vacio,
+.c-lector__mensaje--error {
+  opacity: 1;
+}
+
+.c-lector__mensaje--error {
+  color: var(--color-accent);
+}
+
+@media (max-width: 30rem) {
+  .c-lector__pagina {
+    inline-size: 86%;
+  }
+
+  .c-lector__portada {
+    inline-size: clamp(5rem, 40vw, 8rem);
+  }
+}
+
+.c-lector__volver {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-block-start: var(--space-2);
+  padding: 0.5rem 0.75rem;
+  border: 0.1rem solid var(--color-text);
+  border-radius: var(--radius-component);
+  background: transparent;
+  color: var(--color-text);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.c-lector__volver:focus-visible {
+  outline: 0.2rem solid var(--color-focus);
+  outline-offset: 0.2rem;
+}
+
+.c-lector__volver:hover {
+  background-color: rgb(179 48 64 / 10%);
+}
