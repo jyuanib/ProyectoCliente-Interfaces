@@ -63,9 +63,9 @@ las peticiones a json-server necesitan HTTP.
 
 ## Estructura
 
-- `index.html` y las 6 pantallas: `libros-deseados.html`, `libros-en-posesión.html`,
-  `libros-en-prestamo.html`, `libros-prestados.html`, `tienda-promociones.html`,
-  `zona-lector.html`.
+- `index.html` (SPA de una sola página, enrutado por hash): `Inicio`, `Deseados`,
+  `En posesión`, `En préstamo`, `Prestados`, `Tienda`, `Acceso`, `Perfil` y
+  `Zona de lectura (#/lector/:id)`.
 - `scss/` contiene los parciales; `css/main.css` es **generado** con `npm run build` y no se
   edita a mano.
 - `js/` contiene la lógica (`almacen`, `menu`, `ui`, `sesion`, `contacto`, `registro`,

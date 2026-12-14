@@ -113,6 +113,8 @@
       "editorial": "Doubleday",
       "paginas": 489,
       "estado": "Deseado",
+      "precio": 24.99,
+      "descuento": 25,
       "idioma": "Español",
       "sinopsis": "Antes de morir asesinado en la Gran Galería del Museo del Louvre de París, el veterano conservador Jacques Saunière deja una serie de mensajes cifrados junto a su cuerpo dispuesto en la postura del Hombre de Vitruvio. El catedrático de simbología religiosa Robert Langdon y la criptógrafa policial Sophie Neveu unen fuerzas para descifrar el enigma, convirtiéndose en fugitivos mientras siguen un rastro de pistas ocultas en las pinturas de Leonardo da Vinci. Su búsqueda los enfrentará a una sociedad secreta católica y los llevará a desvelar uno de los mayores misterios históricos relacionados con el Santo Grial."
     },
@@ -146,6 +148,7 @@
       "editorial": "Prentice Hall",
       "paginas": 464,
       "estado": "Deseado",
+      "precio": 45.9,
       "idioma": "Inglés",
       "sinopsis": "Incluso un código que funciona puede llevar a una empresa a la ruina si es ilegible y difícil de mantener. En esta obra de referencia para desarrolladores de software, Robert C. Martin ('Uncle Bob') expone los principios, patrones y prácticas esenciales para distinguir entre un código deficiente y uno limpio. Dividido en tres partes —principios y patrones, casos prácticos de refactorización y una recopilación de heurísticas y 'olores del código'—, el libro enseña cómo nombrar variables, estructurar funciones, manejar errores y escribir pruebas unitarias efectivas."
     },
@@ -181,9 +184,117 @@
       "estado": "En posesión",
       "idioma": "Español",
       "sinopsis": "Violet Sorrengail creía que se uniría al Cuadrante de los Escribas para vivir una vida tranquila, sin embargo, por órdenes de su madre,  debe unirse a los miles de candidatos que, en el Colegio de Guerra de Basgiath, luchan por formar parte de la élite de Navarre: el Cuadrante de los Jinetes de dragón.Además, con más jinetes que dragones disponibles, muchos la matarían con tal de mejorar sus probabilidades de éxito; y hay otros, como el despiadado Xaden Riorson, el líder de ala más poderoso del Cuadrante de Jinetes, que la asesinarían simplementepor ser la hija de la comandante general. Para sobrevivir, necesitará aprovechar al máximo todo su ingenio. Mientras  la guerra se tornamás letal Violet sospecha que los líderes de Navarre esconden un terrible secreto..."
+    },
+    {
+      "id": 12,
+      "titulo": "La biblioteca de las puertas",
+      "autor": "Alba Ferrer",
+      "isbn": "978-84-0000000-1",
+      "genero": [
+        "Fantasía contemporánea",
+        "Misterio"
+      ],
+      "anioPublicacion": 2024,
+      "editorial": "Editorial Umbral",
+      "paginas": 288,
+      "estado": "En posesión",
+      "idioma": "Español",
+      "portada": "img/Nacidos_de_la_bruma_4.webp",
+      "sinopsis": "Cada noche, cuando la biblioteca cierra, aparece una puerta al fondo de la sala de lectura. Solo se abre con la página exacta de un libro que nadie ha pedido en años. Alba, la bibliotecaria más joven, decide averiguar qué hay detrás antes de que la colección vuelva a moverse."
+    },
+    {
+      "id": 13,
+      "titulo": "El mapa de la tinta",
+      "autor": "Tomás Vidal",
+      "isbn": "978-84-0000000-2",
+      "genero": [
+        "Aventuras",
+        "Fantasía"
+      ],
+      "anioPublicacion": 2023,
+      "editorial": "Ediciones Bruma",
+      "paginas": 312,
+      "estado": "En posesión",
+      "idioma": "Español",
+      "portada": "img/nacidos_de_la_bruma_3.webp",
+      "sinopsis": "Un cartógrafo descubre que el mapa que acaba de dibujar muestra una costa que ayer no existía. Para entenderlo tendrá que leer en voz alta cada nombre que ha escrito, aunque algunos nombres parecen contestar."
     }
   ],
   "usuarios": [],
+  "paginas": [
+    {
+      "id": 1,
+      "libroId": 12,
+      "numero": 1,
+      "titulo": "La puerta del fondo",
+      "ejemplo": true,
+      "parrafos": [
+        "La biblioteca despertaba antes que la ciudad. Entre sus estantes, el polvo dorado flotaba en la primera luz y cada libro guardaba el silencio de una historia por comenzar.",
+        "Alba cerró el cajón de las fichas y escuchó. Al fondo de la sala, donde terminaban las lámparas, algo se había movido: un roce de papel, como si alguien pasara páginas con prisa.",
+        "No era la primera vez. Desde hacía tres semanas aparecía cada noche una puerta que no figuraba en los planos, y cada noche estaba entreabierta un poco más."
+      ]
+    },
+    {
+      "id": 2,
+      "libroId": 12,
+      "numero": 2,
+      "titulo": "El catálogo invisible",
+      "ejemplo": true,
+      "parrafos": [
+        "En el tercer cajón del catálogo había una ficha escrita con una letra que Alba no reconocía. No tenía título, solo una fecha y una señal: tres líneas que se cruzaban como una estrella mal dibujada.",
+        "Probó a ordenar las fichas por esa señal. El cajón entero se quedó en silencio y entonces la puerta del fondo crujió. Alba se acercó con la ficha en la mano, sin atreverse a respirar.",
+        "La cerradura no tenía ojo. Tenía una ranura delgada, del ancho exacto de una página."
+      ]
+    },
+    {
+      "id": 3,
+      "libroId": 12,
+      "numero": 3,
+      "titulo": "La última sala",
+      "ejemplo": true,
+      "parrafos": [
+        "Al otro lado no había pasillo, sino otra biblioteca: la misma sala, con los mismos estantes, pero con todos los libros abiertos por la mitad.",
+        "Una voz leyó en voz alta el nombre de Alba. Ella se giró y vio, sobre la mesa del fondo, un volumen con su retrato en la portada y las páginas todavía en blanco.",
+        "Cerró los ojos, tomó aire y comprendió que aquella puerta no llevaba a otro sitio, sino a la página que todavía no había escrito."
+      ]
+    },
+    {
+      "id": 4,
+      "libroId": 13,
+      "numero": 1,
+      "titulo": "Un mapa que respira",
+      "ejemplo": true,
+      "parrafos": [
+        "El mapa llevaba dos días sobre la mesa y la costa seguía moviéndose. Tomás lo había dibujado con regla, tinta y paciencia, y aun así la línea del mar aparecía cada mañana un dedo más al norte.",
+        "Añadió una nota al margen: «Revisar la marea». Al volver con el café, la nota había cambiado de sitio y ahora señalaba un puerto que no existía cuando se fue a dormir.",
+        "Frente a él, la tinta se secó de golpe. En el centro del papel, diminuta, una ola levantó la cresta como una mano."
+      ]
+    },
+    {
+      "id": 5,
+      "libroId": 13,
+      "numero": 2,
+      "titulo": "La costa que no existe",
+      "ejemplo": true,
+      "parrafos": [
+        "El faro de la costa nueva tenía una puerta y la puerta estaba abierta. Tomás lo comprobó con la lupa, sin tocarla: las líneas eran tan finas que parecían dibujadas con la punta de un alfiler.",
+        "Escribió el nombre del faro en el margen y al instante oyó una campana. No venía de la calle; venía del papel.",
+        "Comprendió que el mapa no estaba desactualizado: estaba esperando a que alguien lo leyera para terminar de decidir qué costas existían."
+      ]
+    },
+    {
+      "id": 6,
+      "libroId": 13,
+      "numero": 3,
+      "titulo": "Tinta y sal",
+      "ejemplo": true,
+      "parrafos": [
+        "Leyó en voz alta los nombres de los cabos y de las ensenadas. Con cada palabra, la habitación olía un poco más a sal y el suelo crujía como la cubierta de un barco.",
+        "Cuando terminó, el mapa estaba en blanco. En el centro quedaba una sola línea de tinta, la firma de Tomás, y debajo, en letra pequeña: «El que lee, navega».",
+        "Guardó la pluma, abrió la ventana y dejó que el viento del puerto entrara por primera vez en veinte años."
+      ]
+    }
+  ],
   "mensajes": [
     {
       "nombre": "juan perez",

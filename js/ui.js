@@ -52,17 +52,6 @@
     })
   });
 
-  function mostrarPanelUsuarios() {
-    window.Menu?.cerrar();
-    elementos.panelContacto.hidden = true;
-    elementos.panelUsuarios.hidden = false;
-    if (window.Sesion && window.Sesion.estaIniciada()) {
-      elementos.campoUsuario.focus();
-    } else {
-      elementos.campoUsuarioAcceso.focus();
-    }
-  }
-
   function mostrarError(campo, mensaje) {
     elementos.errores[campo.name].textContent = mensaje || "";
     campo.setAttribute("aria-invalid", mensaje ? "true" : "false");
@@ -175,11 +164,6 @@
     elementos.panelUsuarios.hidden = true;
     elementos.panelContacto.hidden = false;
     elementos.campoNombre.focus();
-  });
-
-  elementos.enlacePerfil.addEventListener("click", (evento) => {
-    evento.preventDefault();
-    mostrarPanelUsuarios();
   });
 
   document.addEventListener("click", (evento) => {

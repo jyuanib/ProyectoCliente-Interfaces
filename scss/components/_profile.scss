@@ -1,0 +1,56 @@
+.c-perfil {
+  max-inline-size: min(48rem, 100%);
+  margin-inline: auto;
+}
+
+.c-perfil h1 {
+  margin: 0 0 var(--space-2);
+}
+
+.c-perfil #perfil-datos {
+  margin-block-end: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-component);
+  background-color: rgb(179 48 64 / 10%);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  white-space: pre-wrap;
+}
+
+.c-perfil button {
+  padding: 0.6rem 1rem;
+  border: 0.1rem solid var(--color-text);
+  border-radius: var(--radius-component);
+  background: transparent;
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  align-self: start;
+}
+
+.c-perfil button:focus-visible {
+  outline: 0.2rem solid var(--color-focus);
+  outline-offset: 0.1rem;
+}
+
+.c-perfil button:hover {
+  background-color: rgb(179 48 64 / 10%);
+}
+
+.c-perfil p {
+  margin: 0;
+  color: var(--color-text);
+  opacity: 0.85;
+}
+
+.c-enlace-volver {
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+
+.c-enlace-volver:focus-visible {
+  outline: 0.2rem solid var(--color-focus);
+  outline-offset: 0.1rem;
+}

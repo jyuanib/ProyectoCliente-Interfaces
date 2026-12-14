@@ -134,6 +134,12 @@
     usuarioActual() {
       return usuarioActual ? { ...usuarioActual } : null;
     },
+    iniciar(usuario) {
+      sessionStorage.setItem(CLAVE_SESION, JSON.stringify(usuario));
+      usuarioActual = { ...usuario };
+      camposTocados.clear();
+      publicarCambioSesion();
+    },
     cerrar: cerrarSesion
   });
   UI.actualizarSesion(usuarioActual);
