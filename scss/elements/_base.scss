@@ -1,0 +1,142 @@
+body {
+  min-block-size: 100vh;
+  padding: clamp(1rem, 3vw, 2.5rem);
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-body);
+}
+
+button {
+  color: inherit;
+  font: inherit;
+}
+
+img {
+  display: block;
+  max-inline-size: 100%;
+}
+
+.contacto {
+  position: fixed;
+  inset-block-start: 7rem;
+  inset-inline-end: clamp(1rem, 3vw, 2.5rem);
+  z-index: 40;
+  inline-size: min(46rem, calc(100vw - 2rem));
+  max-block-size: calc(100vh - 8.5rem);
+  overflow-y: auto;
+  padding: clamp(1.25rem, 4vw, 2rem);
+  border-radius: var(--radius-component);
+  background-color: #f7f1e8;
+  color: #241b16;
+  box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 30%);
+}
+
+.contacto h1,
+.contacto h2 {
+  margin-block-end: var(--space-2);
+}
+
+#formulario-contacto,
+#formulario-acceso,
+#formulario-registro {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.campo-contacto {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.campo-contacto input,
+.campo-contacto select,
+.campo-contacto textarea {
+  inline-size: 100%;
+  padding: 0.75rem;
+  border: 1px solid #735c48;
+  border-radius: 0.5rem;
+  background-color: #ffffff;
+  color: #241b16;
+  font: inherit;
+}
+
+.campo-contacto textarea {
+  resize: vertical;
+}
+
+.campo-contacto :focus-visible,
+.boton-contacto:focus-visible,
+.mensaje-enviado button:focus-visible {
+  outline: 0.2rem solid var(--color-surface);
+  outline-offset: 0.1rem;
+}
+
+.campo-contacto [aria-invalid='true'] {
+  border-color: #a20e25;
+}
+
+.mensaje-error {
+  min-block-size: 1.2em;
+  color: #a20e25;
+}
+
+.opcion-llamada {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.opcion-llamada input {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+.ayuda-mensaje {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.boton-contacto,
+.mensaje-enviado button {
+  border: 0;
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+#estado-envio {
+  min-block-size: 1.2em;
+}
+
+.mensajes-enviados,
+.usuarios-registrados {
+  margin-block-start: var(--space-4);
+}
+
+#lista-mensajes,
+#lista-usuarios {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.mensaje-enviado {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-2);
+  border: 1px solid #c9b8a4;
+  border-radius: 0.5rem;
+  overflow-wrap: anywhere;
+}
+
+.mensaje-enviado h3 {
+  font-size: 1.1rem;
+}
+
+.mensaje-enviado button {
+  justify-self: start;
+  background-color: #a20e25;
+}

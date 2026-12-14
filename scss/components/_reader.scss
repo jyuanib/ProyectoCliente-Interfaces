@@ -1,0 +1,74 @@
+.p-lector {
+  block-size: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1rem, 5.7vw, 2.5rem);
+}
+
+.c-lector {
+  display: grid;
+  flex: 1;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: clamp(0.75rem, 2vw, 1rem);
+  min-block-size: 0;
+}
+
+.c-lector__visor {
+  min-block-size: 0;
+  overflow: auto;
+  border: 2px solid #168cff;
+  background-color: #ffffff;
+  color: #242424;
+}
+
+.c-lector__pagina {
+  inline-size: min(80%, 48rem);
+  margin-inline: auto;
+  padding-block: clamp(1rem, 3vw, 2rem);
+  font-family: var(--font-body);
+  font-size: clamp(0.9rem, 1.5vw, 1.125rem);
+  font-weight: 400;
+  line-height: 2.7;
+}
+
+.c-lector__pagina p {
+  margin: 0 0 0.1em;
+  text-align: justify;
+}
+
+.c-lector__controles {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-block-size: 4.25rem;
+  padding-inline: clamp(0.75rem, 3vw, 1.5rem);
+  border-radius: var(--radius-component);
+  background-color: var(--color-surface);
+}
+
+.c-lector__grupo {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2rem);
+}
+
+.c-lector__control {
+  display: grid;
+  place-items: center;
+  padding: 0.375rem;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.c-lector__control:focus-visible {
+  outline: 0.2rem solid var(--color-focus);
+  outline-offset: 0.2rem;
+}
+
+@media (max-width: 30rem) {
+  .c-lector__pagina {
+    inline-size: 86%;
+  }
+}

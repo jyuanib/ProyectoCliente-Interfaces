@@ -1,0 +1,4 @@
+@mixin focus-ring {
+  outline: 0.2rem solid var(--color-focus);
+  outline-offset: 0.2rem;
+}

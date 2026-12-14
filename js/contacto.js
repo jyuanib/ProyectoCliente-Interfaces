@@ -173,14 +173,14 @@
     campoTelefono.addEventListener("blur", () => {
       const telefono = campoTelefono.value.trim();
 
-      if (Validacion.validarTelefono(telefono) === null){
+      if (window.Validacion.validarTelefono(telefono) === null){
         guardarContactoRecordado(
           campoNombre.value.trim(),
           campoEmail.value.trim(),
           telefono
         );
       }else{
-        UI.mostrarERROR(campoTelefono, "Teléfono no válido");
+        UI.mostrarError(campoTelefono, "Teléfono no válido");
       }
     })
   });

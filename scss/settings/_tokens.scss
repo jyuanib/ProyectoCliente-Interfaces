@@ -1,0 +1,44 @@
+$colors: (
+  'background': #87643b,
+  'surface': #751520,
+  'accent': #b33040,
+  'accent-hover': #8f2532,
+  'logo': #d56470,
+  'text': #ebe8e8,
+  'focus': #ffffff
+);
+
+$spacing: (
+  '1': 0.5rem,
+  '2': 1rem,
+  '3': 1.5rem,
+  '4': 2rem
+);
+
+$fonts: (
+  'body': ('Domine', Georgia, serif),
+  'display': ('The Nautigal', cursive)
+);
+
+$radii: (
+  'component': 1rem,
+  'round': 50%
+);
+
+:root {
+  @each $name, $value in $colors {
+    --color-#{$name}: #{$value};
+  }
+
+  @each $name, $value in $spacing {
+    --space-#{$name}: #{$value};
+  }
+
+  @each $name, $value in $fonts {
+    --font-#{$name}: #{$value};
+  }
+
+  @each $name, $value in $radii {
+    --radius-#{$name}: #{$value};
+  }
+}

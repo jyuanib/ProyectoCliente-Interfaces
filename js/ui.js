@@ -1,15 +1,6 @@
 (() => {
   const elementos = Object.freeze({
-    banner: document.querySelector(".banner"),
-    estadoLibros: document.querySelector("#estado-libros"),
-    listaLibros: document.querySelector("#lista-libros"),
-    busquedaLibros: document.querySelector("#busqueda-libros"),
-    filtroEstadoLibros: document.querySelector("#filtro-estado-libros"),
-    ordenLibros: document.querySelector("#orden-libros"),
-    direccionOrdenLibros: document.querySelector("#direccion-orden-libros"),
-    botonesCategoria: document.querySelectorAll(".btn-categoria"),
     botonMenu: document.querySelector("#boton-menu"),
-    menuPrincipal: document.querySelector("#menu-principal"),
     enlacePerfil: document.querySelector("#enlace-perfil"),
     enlaceContacto: document.querySelector("#enlace-contacto"),
     panelContacto: document.querySelector("#panel-contacto"),
@@ -61,14 +52,8 @@
     })
   });
 
-  function cerrarMenu() {
-    elementos.menuPrincipal.hidden = true;
-    elementos.botonMenu.setAttribute("aria-expanded", "false");
-    elementos.botonMenu.setAttribute("aria-label", "Abrir menú");
-  }
-
   function mostrarPanelUsuarios() {
-    cerrarMenu();
+    window.Menu?.cerrar();
     elementos.panelContacto.hidden = true;
     elementos.panelUsuarios.hidden = false;
     if (window.Sesion && window.Sesion.estaIniciada()) {
@@ -184,23 +169,9 @@
   });
   }
 
-  elementos.botonMenu.addEventListener("click", () => {
-    if (!elementos.menuPrincipal.hidden) {
-      cerrarMenu();
-      return;
-    }
-
-    elementos.panelContacto.hidden = true;
-    elementos.panelUsuarios.hidden = true;
-    elementos.menuPrincipal.hidden = false;
-    elementos.botonMenu.setAttribute("aria-expanded", "true");
-    elementos.botonMenu.setAttribute("aria-label", "Cerrar menú");
-    elementos.enlaceContacto.focus();
-  });
-
   elementos.enlaceContacto.addEventListener("click", (evento) => {
     evento.preventDefault();
-    cerrarMenu();
+    window.Menu?.cerrar();
     elementos.panelUsuarios.hidden = true;
     elementos.panelContacto.hidden = false;
     elementos.campoNombre.focus();
@@ -215,17 +186,8 @@
     const rutaEvento = evento.composedPath();
 
     if (
-      !elementos.menuPrincipal.hidden &&
-      !rutaEvento.includes(elementos.menuPrincipal) &&
-      !rutaEvento.includes(elementos.botonMenu)
-    ) {
-      cerrarMenu();
-    }
-
-    if (
       !elementos.panelContacto.hidden &&
       !rutaEvento.includes(elementos.panelContacto) &&
-      !rutaEvento.includes(elementos.botonMenu) &&
       !rutaEvento.includes(elementos.enlaceContacto)
     ) {
       elementos.panelContacto.hidden = true;
@@ -234,7 +196,6 @@
     if (
       !elementos.panelUsuarios.hidden &&
       !rutaEvento.includes(elementos.panelUsuarios) &&
-      !rutaEvento.includes(elementos.botonMenu) &&
       !rutaEvento.includes(elementos.enlacePerfil)
     ) {
       elementos.panelUsuarios.hidden = true;
@@ -244,9 +205,8 @@
   document.addEventListener("keydown", (evento) => {
     if (
       evento.key === "Escape" &&
-      (!elementos.menuPrincipal.hidden || !elementos.panelContacto.hidden || !elementos.panelUsuarios.hidden)
+      (!elementos.panelContacto.hidden || !elementos.panelUsuarios.hidden)
     ) {
-      cerrarMenu();
       elementos.panelContacto.hidden = true;
       elementos.panelUsuarios.hidden = true;
       elementos.botonMenu.focus();

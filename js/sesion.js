@@ -109,7 +109,7 @@
     campos.forEach((campo) => UI.mostrarErrorAcceso(campo, null));
     UI.mostrarEstadoAcceso("Sesión cerrada.");
     publicarCambioSesion();
-    elementos.campoUsuarioAcceso.focus();
+    elementos.enlacePerfil.focus();
   }
 
   campos.forEach((campo) => {

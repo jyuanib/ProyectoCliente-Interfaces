@@ -1,0 +1,5 @@
+.c-categorias {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: clamp(var(--space-2), 3vw, var(--space-3));
+}
