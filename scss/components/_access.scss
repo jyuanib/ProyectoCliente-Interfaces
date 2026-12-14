@@ -1,0 +1,79 @@
+.c-acceso {
+  max-inline-size: min(48rem, 100%);
+  margin-inline: auto;
+}
+
+.c-acceso__aviso {
+  margin: 0 0 var(--space-2);
+  font-size: 0.9rem;
+  color: var(--color-text);
+  opacity: 0.85;
+}
+
+.c-acceso form {
+  display: grid;
+  gap: var(--space-1);
+  margin-block-end: var(--space-2);
+}
+
+.campo-acceso {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+}
+
+.campo-acceso label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.campo-acceso input {
+  padding: 0.5rem 0.75rem;
+  border: 0.1rem solid var(--color-text);
+  border-radius: var(--radius-component);
+  background: transparent;
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+}
+
+.campo-acceso input:focus-visible {
+  outline: 0.2rem solid var(--color-focus);
+  outline-offset: 0.1rem;
+  border-color: var(--color-focus);
+}
+
+.campo-acceso .mensaje-error {
+  font-size: 0.8rem;
+  color: var(--color-accent);
+}
+
+.c-acceso button {
+  padding: 0.6rem 1rem;
+  border: 0.1rem solid var(--color-text);
+  border-radius: var(--radius-component);
+  background: transparent;
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  align-self: start;
+}
+
+.c-acceso button:focus-visible {
+  outline: 0.2rem solid var(--color-focus);
+  outline-offset: 0.1rem;
+}
+
+.c-acceso button:hover {
+  background-color: rgb(179 48 64 / 10%);
+}
+
+.c-estado-acceso {
+  min-block-size: 1.5rem;
+  font-size: 0.9rem;
+  color: var(--color-text);
+  opacity: 0.8;
+}
