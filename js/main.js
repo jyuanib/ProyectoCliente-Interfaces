@@ -19,4 +19,4 @@ async function cargarAyuda() {
   }
 }
 
-cargarAyuda();
+window.cargarAyuda = cargarAyuda;

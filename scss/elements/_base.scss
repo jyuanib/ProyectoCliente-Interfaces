@@ -6,6 +6,25 @@ body {
   font-family: var(--font-body);
 }
 
+#app:focus {
+  outline: none;
+}
+
+.c-enlace-volver {
+  color: var(--color-text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.c-enlace-volver:hover {
+  color: var(--color-focus);
+}
+
+.c-enlace-volver:focus-visible {
+  outline: 0.2rem solid var(--color-focus);
+  outline-offset: 0.2rem;
+}
+
 button {
   color: inherit;
   font: inherit;
